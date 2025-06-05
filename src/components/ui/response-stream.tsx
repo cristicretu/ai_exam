@@ -8,8 +8,8 @@ interface UseTextStreamOptions {
 
 export function useTextStream({
   textStream,
-  mode = "typewriter",
-  speed = 30,
+  mode = "fade",
+  speed = 400,
 }: UseTextStreamOptions) {
   const [displayedText, setDisplayedText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);

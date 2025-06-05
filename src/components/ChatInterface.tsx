@@ -15,8 +15,16 @@ import { PromptSuggestion } from "./ui/prompt-suggestion";
 import { Message, MessageContent, MessageAvatar } from "./ui/message";
 import { ChatContainerRoot, ChatContainerContent } from "./ui/chat-container";
 import { Markdown } from "./ui/markdown";
+import { useTextStream } from "./ui/response-stream";
 import { Button } from "./ui/button";
-import { Bot, HelpCircle, ArrowUp, Square, Trash2 } from "lucide-react";
+import {
+  Bot,
+  HelpCircle,
+  ArrowUp,
+  Square,
+  Trash2,
+  FolderX,
+} from "lucide-react";
 import { sendChatMessage, getExplanation } from "../utils/ai";
 
 interface ChatMessage {
@@ -60,6 +68,62 @@ export const ChatInterface = forwardRef<ChatInterfaceRef, ChatInterfaceProps>(
       null
     );
 
+    // Generate a unique ID for the current question
+    const getQuestionId = (question?: Question): string => {
+      if (!question) return "no-question";
+
+      // Create a simple hash from question text + answers
+      const content =
+        question.question +
+        JSON.stringify(question.answers) +
+        JSON.stringify(question.correct);
+      let hash = 0;
+      for (let i = 0; i < content.length; i++) {
+        const char = content.charCodeAt(i);
+        hash = (hash << 5) - hash + char;
+        hash = hash & hash; // Convert to 32-bit integer
+      }
+      return `question-${Math.abs(hash)}`;
+    };
+
+    const currentQuestionId = getQuestionId(currentQuestion);
+
+    // Load messages from localStorage for current question
+    const loadMessagesFromStorage = (questionId: string): ChatMessage[] => {
+      try {
+        const allChats = localStorage.getItem("quiz-chats");
+        if (allChats) {
+          const chatsData = JSON.parse(allChats);
+          return chatsData[questionId] || [];
+        }
+      } catch (error) {
+        console.error("Error loading messages from storage:", error);
+      }
+      return [];
+    };
+
+    // Save messages to localStorage for current question
+    const saveMessagesToStorage = (
+      questionId: string,
+      messages: ChatMessage[]
+    ) => {
+      try {
+        const allChats = localStorage.getItem("quiz-chats");
+        const chatsData = allChats ? JSON.parse(allChats) : {};
+
+        if (messages.length === 0) {
+          // Remove the question's chat if no messages
+          delete chatsData[questionId];
+        } else {
+          chatsData[questionId] = messages;
+        }
+
+        localStorage.setItem("quiz-chats", JSON.stringify(chatsData));
+      } catch (error) {
+        console.error("Error saving messages to storage:", error);
+      }
+    };
+
     const addMessage = (role: "user" | "assistant", content: string) => {
       messageIdRef.current += 1;
       const newMessage: ChatMessage = {
@@ -68,24 +132,32 @@ export const ChatInterface = forwardRef<ChatInterfaceRef, ChatInterfaceProps>(
         content,
         timestamp: Date.now(),
       };
-      setMessages((prev) => [...prev, newMessage]);
+      setMessages((prev) => {
+        const newMessages = [...prev, newMessage];
+        saveMessagesToStorage(currentQuestionId, newMessages);
+        return newMessages;
+      });
       return newMessage.id;
     };
 
     const updateStreamingMessage = (messageId: string, content: string) => {
-      setMessages((prev) =>
-        prev.map((msg) =>
+      setMessages((prev) => {
+        const newMessages = prev.map((msg) =>
           msg.id === messageId ? { ...msg, content, isStreaming: true } : msg
-        )
-      );
+        );
+        saveMessagesToStorage(currentQuestionId, newMessages);
+        return newMessages;
+      });
     };
 
     const finishStreamingMessage = (messageId: string) => {
-      setMessages((prev) =>
-        prev.map((msg) =>
+      setMessages((prev) => {
+        const newMessages = prev.map((msg) =>
           msg.id === messageId ? { ...msg, isStreaming: false } : msg
-        )
-      );
+        );
+        saveMessagesToStorage(currentQuestionId, newMessages);
+        return newMessages;
+      });
       setStreamingMessageId(null);
     };
 
@@ -211,6 +283,19 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       setInputValue("");
       setStreamingMessageId(null);
       streamingMessageRef.current = "";
+      saveMessagesToStorage(currentQuestionId, []);
+    };
+
+    const handleClearAllChats = () => {
+      setMessages([]);
+      setInputValue("");
+      setStreamingMessageId(null);
+      streamingMessageRef.current = "";
+      try {
+        localStorage.removeItem("quiz-chats");
+      } catch (error) {
+        console.error("Error clearing all chats:", error);
+      }
     };
 
     // Function to send a message programmatically (e.g., from explain button)
@@ -250,7 +335,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
             lowerMessage.includes("why is my answer wrong");
 
           // Build educational prompt
-          let questionContext = `You are a helpful quiz tutor. Your goal is to help students learn, not just give answers.
+          let questionContext = `You are a helpful quiz tutor. Your goal is to help students learn, not just give answers. Don't respond with hello or anything else. Just answer the question.
 
 TEACHING GUIDELINES:
 - Guide students to discover answers themselves through hints and explanations
@@ -322,6 +407,27 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       }
     };
 
+    // Load messages when question changes
+    useEffect(() => {
+      const savedMessages = loadMessagesFromStorage(currentQuestionId);
+      setMessages(savedMessages);
+
+      // Reset other states when question changes
+      setInputValue("");
+      setStreamingMessageId(null);
+      setIsLoading(false);
+      streamingMessageRef.current = "";
+
+      // Update messageIdRef to continue from where we left off
+      if (savedMessages.length > 0) {
+        const lastId = savedMessages[savedMessages.length - 1].id;
+        const lastIdNumber = parseInt(lastId.split("-")[1]) || 0;
+        messageIdRef.current = lastIdNumber;
+      } else {
+        messageIdRef.current = 0;
+      }
+    }, [currentQuestionId]);
+
     // Expose the sendExternalMessage function to parent component via ref
     useImperativeHandle(ref, () => ({
       sendMessage: sendExternalMessage,
@@ -337,9 +443,70 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       content: string;
       isStreaming: boolean;
     }) {
-      // For streaming messages, just show the content directly as it builds up
-      // The streaming effect comes from the real-time API updates
-      return <Markdown className="text-left">{content}</Markdown>;
+      const [displayedText, setDisplayedText] = useState("");
+      const [targetText, setTargetText] = useState("");
+      const intervalRef = useRef<NodeJS.Timeout | null>(null);
+      const indexRef = useRef(0);
+
+      // Update target text when content changes (from API chunks)
+      useEffect(() => {
+        setTargetText(content);
+      }, [content]);
+
+      // Start streaming animation when message starts
+      useEffect(() => {
+        if (isStreaming && targetText && !intervalRef.current) {
+          intervalRef.current = setInterval(() => {
+            setDisplayedText((prev) => {
+              const currentTarget = targetText;
+              if (indexRef.current < currentTarget.length) {
+                indexRef.current++;
+                return currentTarget.slice(0, indexRef.current);
+              }
+              return prev;
+            });
+          }, 30);
+        }
+      }, [isStreaming, targetText]);
+
+      // Clean up and finish when streaming stops
+      useEffect(() => {
+        if (!isStreaming && intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          setDisplayedText(targetText);
+          indexRef.current = targetText.length;
+        }
+      }, [isStreaming, targetText]);
+
+      // Update displayed text to keep up with target when target grows
+      useEffect(() => {
+        if (isStreaming && targetText.length > indexRef.current) {
+          // If target text has grown beyond what we're displaying, speed up catching up
+          const catchUpSpeed = Math.max(
+            1,
+            Math.floor((targetText.length - indexRef.current) / 10)
+          );
+          indexRef.current = Math.min(
+            indexRef.current + catchUpSpeed,
+            targetText.length
+          );
+          setDisplayedText(targetText.slice(0, indexRef.current));
+        }
+      }, [targetText, isStreaming]);
+
+      // Cleanup on unmount
+      useEffect(() => {
+        return () => {
+          if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+        };
+      }, []);
+
+      return (
+        <Markdown className="text-left">{displayedText || content}</Markdown>
+      );
     }
 
     const suggestions = currentQuestion
@@ -368,9 +535,16 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
             </h2>
           </div>
           {currentQuestion && (
-            <span className="text-sm text-[var(--ios-secondary-text)]">
-              Question {currentQuestionIndex + 1}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-[var(--ios-secondary-text)]">
+                Question {currentQuestionIndex + 1}
+              </span>
+              {messages.length > 0 && (
+                <span className="text-xs px-2 py-1 rounded-full bg-[var(--ios-blue-light)] text-[var(--ios-blue)]">
+                  {messages.length} msgs
+                </span>
+              )}
+            </div>
           )}
         </div>
 
@@ -450,7 +624,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
             <PromptInputTextarea placeholder="Ask me anything about the question..." />
             <PromptInputActions className="flex w-full items-center justify-between pt-2">
               <div className="flex items-center gap-2">
-                <PromptInputAction tooltip="Clear chat">
+                <PromptInputAction tooltip="Clear this question's chat">
                   <Button
                     variant="outline"
                     size="icon"
@@ -459,6 +633,17 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                     disabled={messages.length === 0}
                   >
                     <Trash2 className="size-4" />
+                  </Button>
+                </PromptInputAction>
+
+                <PromptInputAction tooltip="Clear all question chats">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8 rounded-full"
+                    onClick={handleClearAllChats}
+                  >
+                    <FolderX className="size-4" />
                   </Button>
                 </PromptInputAction>
               </div>
