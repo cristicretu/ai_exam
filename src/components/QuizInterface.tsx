@@ -26,7 +26,8 @@ interface QuizInterfaceProps {
   direction: number;
   focusedAnswerIndex: number;
   isDark: boolean;
-  isViewMode: boolean;
+  explanations: Record<number, string>;
+  loadingExplanations: Record<number, boolean>;
   showInfoExplanation: boolean;
   onPrevious: () => void;
   onToggleDarkMode: () => void;
@@ -36,9 +37,7 @@ interface QuizInterfaceProps {
   onMatchingAnswerChange: (item: string, match: string) => void;
   onSubmit: () => void;
   onNext: () => void;
-  onExplainInChat: () => void;
-  onResumePractice: () => void;
-  onViewModeContinue: () => void;
+  onExplain: (questionIndex: number) => void;
   onToggleInfoExplanation: () => void;
   isCorrectAnswer: (
     answer: string | string[] | Record<string, string | number>,
@@ -61,7 +60,8 @@ export function QuizInterface({
   direction,
   focusedAnswerIndex,
   isDark,
-  isViewMode,
+  explanations,
+  loadingExplanations,
   showInfoExplanation,
   onPrevious,
   onToggleDarkMode,
@@ -71,9 +71,7 @@ export function QuizInterface({
   onMatchingAnswerChange,
   onSubmit,
   onNext,
-  onExplainInChat,
-  onResumePractice,
-  onViewModeContinue,
+  onExplain,
   onToggleInfoExplanation,
   isCorrectAnswer,
 }: QuizInterfaceProps) {
@@ -143,16 +141,30 @@ export function QuizInterface({
     >
       <div className={`w-full h-full `}>
         <div className="py-2 flex items-center justify-between border-b border-[var(--ios-border)]">
-          <button
-            onClick={onPrevious}
-            className={`flex items-center text-[var(--ios-blue)] transition-opacity ${
-              currentQuestionIndex === 0 ? "opacity-50" : "opacity-100"
-            }`}
-            disabled={currentQuestionIndex === 0}
-          >
-            <ChevronLeft className="w-5 h-5" />
-            <span className="text-[17px]">Back</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={onPrevious}
+              className={`flex items-center text-[var(--ios-blue)] transition-opacity ${
+                currentQuestionIndex === 0 ? "opacity-50" : "opacity-100"
+              }`}
+              disabled={currentQuestionIndex === 0}
+            >
+              <ChevronLeft className="w-5 h-5" />
+              <span className="text-[17px]">Back</span>
+            </button>
+            <button
+              onClick={onNext}
+              className={`flex items-center text-[var(--ios-blue)] transition-opacity ${
+                currentQuestionIndex >= totalQuestions - 1
+                  ? "opacity-50"
+                  : "opacity-100"
+              }`}
+              disabled={currentQuestionIndex >= totalQuestions - 1}
+            >
+              <span className="text-[17px]">Next</span>
+              <ChevronLeft className="w-5 h-5 rotate-180" />
+            </button>
+          </div>
           <span className="text-[17px]">Quiz</span>
           <button
             onClick={onToggleDarkMode}
@@ -483,37 +495,10 @@ export function QuizInterface({
         </div>
 
         <div className="px-6 py-4 flex justify-between items-center border-t border-[#E5E5EA]">
-          {isViewMode ? (
-            <div className="text-[17px] text-[var(--ios-text-secondary)]">
-              View Mode
-            </div>
-          ) : (
-            <div className="text-[17px] text-[var(--ios-text-secondary)]">
-              Score: {score}/{totalQuestions}
-            </div>
-          )}
+          <div className="text-[17px] text-[var(--ios-text-secondary)]">
+            Score: {score}/{totalQuestions}
+          </div>
           <div className="flex gap-2">
-            {/* Always show main action buttons (submit/next/explain) regardless of view mode 
-            {isAnswerSubmitted &&
-              !isCorrectAnswer(
-                questionType === "multiple-choice"
-                  ? selectedAnswers
-                  : questionType === "text"
-                  ? textAnswer
-                  : questionType === "ordering"
-                  ? orderingAnswers
-                  : matchingAnswers,
-                currentQuestion
-              ) && (
-                <button
-                  onClick={onExplainInChat}
-                  className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                >
-                  Explain in Chat
-                </button>
-              )}
-                */}
-
             {!isAnswerSubmitted ? (
               <button
                 onClick={onSubmit}
@@ -546,32 +531,12 @@ export function QuizInterface({
                 Submit
               </button>
             ) : (
-              <>
-                {/* Show different buttons based on view mode after submission */}
-                {isViewMode ? (
-                  <>
-                    <button
-                      onClick={onViewModeContinue}
-                      className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-green-light)] text-[var(--ios-green)]"
-                    >
-                      Continue Viewing
-                    </button>
-                    <button
-                      onClick={onResumePractice}
-                      className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                    >
-                      Resume Practice
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    onClick={onNext}
-                    className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                  >
-                    Next Question
-                  </button>
-                )}
-              </>
+              <button
+                onClick={onNext}
+                className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
+              >
+                Next Question
+              </button>
             )}
           </div>
         </div>

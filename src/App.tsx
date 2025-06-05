@@ -65,10 +65,6 @@ function App() {
     Record<number, boolean>
   >({});
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [isViewMode, setIsViewMode] = useState(false);
-  const [previousQuestionIndex, setPreviousQuestionIndex] = useState<
-    number | null
-  >(null);
   const [showInfoExplanation, setShowInfoExplanation] = useState(false);
   const [reloadSuccess, setReloadSuccess] = useState(false);
   const [questionCourse, setQuestionCourse] = useState<"ai" | "romana">(
@@ -617,9 +613,6 @@ function App() {
 
   // Add command palette handler
   const handleQuestionSelect = (index: number) => {
-    if (!isViewMode) {
-      setPreviousQuestionIndex(currentQuestionIndex);
-    }
     setCurrentQuestionIndex(index);
     setSelectedAnswers([]);
     setTextAnswer("");
@@ -627,33 +620,6 @@ function App() {
     setMatchingAnswers({});
     setIsAnswerSubmitted(false);
     setShowInfoExplanation(false);
-    setIsViewMode(true);
-  };
-
-  // Add handler for resuming practice
-  const handleResumePractice = () => {
-    setIsViewMode(false);
-    if (currentSession) {
-      if (previousQuestionIndex !== null) {
-        setCurrentQuestionIndex(previousQuestionIndex);
-        setPreviousQuestionIndex(null);
-      }
-    } else {
-      createNewSession(questions.length);
-    }
-  };
-
-  // Add handler for continuing in view mode
-  const handleViewModeContinue = () => {
-    // Move to next question but stay in view mode
-    setCurrentQuestionIndex((prev) => prev + 1);
-    setSelectedAnswers([]);
-    setTextAnswer("");
-    setOrderingAnswers({});
-    setMatchingAnswers({});
-    setIsAnswerSubmitted(false);
-    setShowInfoExplanation(false);
-    // Stay in view mode (don't change setIsViewMode)
   };
 
   if (!questions.length) {
@@ -746,7 +712,6 @@ function App() {
               direction={direction}
               focusedAnswerIndex={focusedAnswerIndex}
               isDark={isDark}
-              isViewMode={isViewMode}
               explanations={explanations}
               loadingExplanations={loadingExplanations}
               showInfoExplanation={showInfoExplanation}
@@ -759,8 +724,6 @@ function App() {
               onSubmit={handleSubmit}
               onNext={handleNext}
               onExplain={handleExplain}
-              onResumePractice={handleResumePractice}
-              onViewModeContinue={handleViewModeContinue}
               onToggleInfoExplanation={() =>
                 setShowInfoExplanation(!showInfoExplanation)
               }
