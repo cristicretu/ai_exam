@@ -20,7 +20,7 @@ Please explain why the user's answer was incorrect and why the correct answer is
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${
         import.meta.env.VITE_GEMINI_API_KEY
       }`,
       {

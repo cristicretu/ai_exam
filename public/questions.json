@@ -7,7 +7,8 @@
       "They are used to divide a collection of articles into smaller sets by successively applying decision rules.",
       "Decision trees contain four types of nodes: decision nodes, hazard nodes, class nodes, and result nodes."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "Decision trees are hierarchical structures used for classification and regression. Option (a) is incorrect because decision nodes are at internal levels where decisions are made, while leaf nodes (results) are at terminal levels. Option (b) is wrong because leaves correspond to class labels or outcomes, not attributes. Option (c) is correct - decision trees work by recursively partitioning data into smaller subsets using decision rules based on feature values. Option (d) is incorrect as decision trees typically have decision nodes (internal) and leaf nodes (terminal), not the mentioned four types."
   },
   {
     "question": "The activation logistic function:",
@@ -17,7 +18,8 @@
       "Has limitations regarding the input domain.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "The logistic (sigmoid) activation function f(x) = 1/(1+e^(-x)) has several important characteristics. Option (a) is correct - it suffers from vanishing gradient problems because its derivative approaches zero for large positive or negative inputs, making it difficult to train deep networks. Option (b) is incorrect as the sigmoid is a non-linear S-shaped curve. Option (c) is incorrect because the sigmoid accepts any real number as input (though it saturates at extremes). The vanishing gradient issue is the most significant limitation of the sigmoid function."
   },
   {
     "question": "Clustering is:",
@@ -27,7 +29,8 @@
       "Using a labeled database.",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "d",
+    "explanation": "Clustering is a specific technique within unsupervised learning, but it's not synonymous with unsupervised learning itself. Option (a) is incorrect - clustering involves multiple steps including initialization, assignment, and iteration. Option (b) is incorrect because unsupervised learning includes many other techniques like dimensionality reduction, association rules, and anomaly detection beyond just clustering. Option (c) is incorrect as clustering works with unlabeled data to discover hidden patterns and group similar data points. None of the provided options correctly define clustering, which is the process of grouping similar data points together without prior knowledge of group labels."
   },
   {
     "question": "What is the feature of the database in training with indirect experience:",
@@ -37,7 +40,8 @@
       "It is based on independent data with annotated content.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "Training with indirect experience refers to reinforcement learning scenarios where the agent learns from delayed rewards or feedback rather than direct input-output pairs. Option (a) is correct because in reinforcement learning, the agent receives feedback (rewards/penalties) that helps optimize an objective function (like maximizing cumulative reward). Option (b) describes supervised learning with input-output pairs. Option (c) also describes supervised learning with labeled data. Indirect experience learning is characterized by learning from consequences and feedback rather than explicit examples."
   },
   {
     "question": "An ANN has a structure of 26:15:10:2 with a sigmoid activation function. How many weights will have the first neuron from the first hidden layer?",
@@ -47,7 +51,8 @@
       "26",
       "10"
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "In a neural network with structure 26:15:10:2, the first number (26) represents the input layer neurons, 15 is the first hidden layer, 10 is the second hidden layer, and 2 is the output layer. Each neuron in the first hidden layer receives connections from all neurons in the input layer. Therefore, the first neuron in the first hidden layer will have 26 weights (one for each input neuron) plus one bias weight, totaling 26 weights connecting from the input layer. Option (c) is correct."
   },
   {
     "question": "When constructing a decision tree, the attribute selection can be:",
@@ -57,7 +62,8 @@
       "Based on the top parent",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "d",
+    "explanation": "Attribute selection in decision trees is typically based on mathematical criteria that measure the quality of splits. Common methods include Information Gain (based on entropy), Gain Ratio (to address Information Gain's bias), and Gini Impurity. Option (a) 'preorder' refers to tree traversal, not attribute selection. Option (b) 'random' is not a standard method (though used in Random Forests). Option (c) 'based on top parent' is not a valid criterion. The correct approach uses metrics like Information Gain, Gini coefficient, or chi-square to select the best splitting attribute."
   },
   {
     "question": "The induction phase of the process of building a DT is:",
@@ -67,7 +73,8 @@
       "Based on the training data.",
       "Works bottom to bottom or top to top"
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "The decision tree building process has two main phases: induction (training) and deduction (prediction). Option (a) describes the deduction phase where the built tree is used to classify new data. Option (b) describes pruning, which is a post-processing step to reduce overfitting. Option (c) is correct - the induction phase uses training data to build the tree by recursively selecting the best attributes and creating splits. Option (d) is incorrect as decision trees are typically built top-down (from root to leaves), not bottom-up."
   },
   {
     "question": "The back-propagation algorithm:",
@@ -77,7 +84,8 @@
       "Can only be applied to shallow neural networks and is not suitable for deep learning architectures.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "Backpropagation is the fundamental training algorithm for artificial neural networks. Option (a) is correct - it's specifically designed to train ANNs by computing gradients and updating weights. Option (b) is incorrect because backpropagation uses gradient descent, which only guarantees finding local minima, not global optima, and doesn't guarantee convergence in finite iterations. Option (c) is incorrect as backpropagation is extensively used in deep learning and is the foundation for training deep networks. The algorithm works by propagating errors backward through the network to compute gradients."
   },
   {
     "question": "Select the correct statements for Cross-Entropy loss:",
@@ -87,7 +95,8 @@
       "Is the difference between two probability distributions for a provided set of occurrences or random variables.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "Cross-entropy loss measures the difference between two probability distributions, typically the predicted and true distributions. Option (a) is incorrect - cross-entropy is commonly used WITH softmax for multi-class classification. Option (b) is incorrect as cross-entropy is primarily used for classification, not regression (where MSE is more common). Option (c) is correct - cross-entropy quantifies the difference between the predicted probability distribution and the true distribution. It's calculated as -Σ(y_true * log(y_pred)), where y_true is the true distribution and y_pred is the predicted distribution."
   },
   {
     "question": "What are the characteristics of the back-propagation algorithm?",
@@ -97,7 +106,8 @@
       "Is guaranteed to find the global minimum of the error function, not only the local minimum.",
       "None of the above."
     ],
-    "correct": "d"
+    "correct": "d",
+    "explanation": "All given options are incorrect about backpropagation. Option (a) is wrong - plateaus (flat regions) are actually problematic for backpropagation as gradients become very small. Option (b) is incorrect because backpropagation requires computing derivatives of activation functions (chain rule). Option (c) is false - backpropagation only guarantees finding local minima, not global minima, due to the non-convex nature of neural network loss surfaces. Backpropagation can get stuck in local minima and struggle with plateaus and saddle points."
   },
   {
     "question": "What is the proper encoding for an individual in ANNs?",
@@ -107,7 +117,8 @@
       "There are no individuals in ANN.",
       "An array of bits that encode proper information related to the solution."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "In the context of neural networks, an 'individual' typically refers to a particular configuration of the network, specifically the weight values. Option (a) describes the entire ANN system, not an individual encoding. Option (b) is correct - in evolutionary approaches to neural networks or when referring to network configurations, an individual is represented by the set of weights (and biases) that define the network's behavior. Option (c) is incorrect as individuals exist in neuroevolution contexts. Option (d) describes genetic algorithm encoding, which could be used but weights are the direct representation."
   },
   {
     "question": "On a ConvNet the feature learning:",
@@ -117,7 +128,8 @@
       "Will minimize the loss function by extracting the features that are most useful for classifying the images.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "Feature learning in Convolutional Neural Networks (ConvNets) is the automatic discovery of useful features during training. Option (a) is incorrect and poorly phrased - filters are not 'erased' but rather learned. Option (b) is wrong because feature learning happens DURING training, not before. Option (c) is correct - the ConvNet learns filters/features that minimize the loss function by automatically discovering the most discriminative features for the classification task. This is the key advantage of deep learning: automatic feature extraction rather than manual feature engineering."
   },
   {
     "question": "The \"dying ReLU\" problem refers to:",
@@ -127,7 +139,8 @@
       "The vanishing gradient.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "a",
+    "explanation": "The 'dying ReLU' problem occurs when ReLU neurons become inactive and stop learning. Option (a) is correct - it specifically refers to the derivative values. When inputs to a ReLU neuron become consistently negative, the output is always 0, and the derivative is also 0, preventing any weight updates during backpropagation. Option (b) is partially related but not the core issue. Option (c) is incorrect - while related to gradients, it's not the general vanishing gradient problem but a specific issue where gradients become exactly zero for inactive neurons."
   },
   {
     "question": "The universal approximation theorem states that:",
@@ -137,7 +150,8 @@
       "The conditions to appre function include the contin that function.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": ["a", "b"],
+    "explanation": "The Universal Approximation Theorem is fundamental to neural network theory. Option (a) is correct - it states that a feedforward network with a single hidden layer can approximate any continuous function on a compact set to arbitrary accuracy. Option (b) is also correct - the theorem requires sufficient neurons in the hidden layer (potentially infinite for exact approximation). Option (c) appears to be corrupted text but seems to reference continuity, which is indeed a condition. The theorem guarantees approximation capability but doesn't address learnability or efficiency."
   },
   {
     "question": "What is a tensor?",
@@ -147,7 +161,8 @@
       "An black and white image with multi-channels",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "A tensor is a mathematical object that generalizes scalars, vectors, and matrices to higher dimensions. Option (a) is correct - a tensor is defined by its number of indices (rank): rank-0 (scalar), rank-1 (vector), rank-2 (matrix), rank-3 (3D array), etc. Option (b) is incorrect as it describes only a 1D array (vector). Option (c) is incorrect and contradictory (black-and-white implies single channel). Tensors are fundamental in deep learning frameworks like TensorFlow and PyTorch for representing multi-dimensional data."
   },
   {
     "question": "How does a ConvNet figure out what is in an image?",
@@ -157,7 +172,8 @@
       "There are usually three stages: several convolutions, a decomposing stage, a flatten stage.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "ConvNets learn to recognize images by automatically learning optimal filter weights during training. Option (a) is correct - the key insight is that the network learns the kernel/filter weights that best extract features for the given task through backpropagation. Option (b) is vague and doesn't explain the mechanism. Option (c) describes a general architecture but doesn't explain how recognition happens. The power of ConvNets lies in their ability to learn hierarchical features automatically rather than using hand-crafted filters."
   },
   {
     "question": "The softmax function:",
@@ -167,7 +183,8 @@
       "Is used in regressions.",
       "None of the above."
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "The softmax function converts raw output scores (logits) into probability distributions. Option (a) is correct - softmax transforms any vector of real numbers into a probability distribution where all values sum to 1, making it ideal for multi-class classification. Option (b) is incorrect - softmax doesn't incorporate cross-entropy; they're often used together but are separate functions. Option (c) is wrong - softmax is used for classification, not regression. The softmax formula is: softmax(x_i) = exp(x_i) / Σ(exp(x_j))."
   },
   {
     "question": "Select the correct combination:",
@@ -177,17 +194,19 @@
       "Output type: Continuous, Output Distribution: Gaussian, Output Layer: Softmax, Cost Function: MSE.",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "This question tests understanding of appropriate combinations for different types of problems. Option (a) is incorrect because discrete/multinomial classification should use softmax, not linear output. Option (b) is correct - binary classification uses Bernoulli distribution, sigmoid activation (outputs probability), and binary cross-entropy loss. Option (c) is incorrect because continuous outputs with Gaussian distribution should use linear activation, not softmax. Each problem type has natural pairings of output layer, distribution assumption, and loss function."
   },
   {
-    "question": "loss is:",
+    "question": "MAE loss is:",
     "answers": [
       "It computes the average of the sum of absolute differences between actual values and predicted ones",
       "Used for classification problems",
       "Is also called the softmax loss",
       "Is never used when the distribution has outliers"
     ],
-    "correct": "a"
+    "correct": "a",
+    "explanation": "Mean Absolute Error (MAE) is a regression loss function. Option (a) is correct - MAE = (1/n) * Σ|y_true - y_pred|, computing the average of absolute differences. Option (b) is incorrect as MAE is primarily for regression, not classification. Option (c) is wrong - softmax loss refers to cross-entropy with softmax. Option (d) is incorrect - MAE is actually MORE robust to outliers than MSE because it doesn't square the errors, making it less sensitive to extreme values."
   },
   {
     "question": "What is the difference between Particle Swarm Optimization (PSO) and Genetic Algorithms (GA)?",
@@ -197,7 +216,8 @@
       "GA has particles, and PSO has individuals.",
       "GA uses a fitness function, and PSO doesn't."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "PSO and GA are both population-based optimization algorithms with key differences. Option (a) is incorrect - both can converge to solutions. Option (b) is correct - in PSO, particles remember their personal best positions and velocities, while in GA, individuals don't maintain memory between generations. Option (c) is incorrect - PSO has particles, GA has individuals. Option (d) is wrong - both use fitness functions to evaluate solutions. The memory aspect is a key distinguishing feature of PSO."
   },
   {
     "question": "How does the artificial neuron process the information?",
@@ -207,7 +227,8 @@
       "Based on the error.",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "An artificial neuron processes information through a specific sequence of operations. Option (a) is incorrect - backpropagation is a training algorithm, not how individual neurons process information. Option (b) is correct - neurons process information by: 1) computing weighted sum of inputs, 2) adding bias, 3) applying activation function to produce output. The activation function is the key processing step that determines the neuron's output. Option (c) is incorrect - error is used during training, not information processing. Option (d) is wrong as option (b) correctly describes the process."
   },
   {
     "question": "What are the main advantages of Deep Convolutional Neural Networks?",
@@ -217,7 +238,8 @@
       "The pre-processing required in a ConvNet is much lower as compared to other classification algorithms.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "ConvNets have several key advantages over traditional methods. Option (a) references biological inspiration but isn't the main practical advantage. Option (b) is incorrect - ConvNets are primarily for spatial data (images), not time series. Option (c) is correct - ConvNets require minimal preprocessing because they automatically learn relevant features from raw pixel data, unlike traditional computer vision methods that required extensive manual feature engineering (edge detection, SIFT, HOG, etc.). This automatic feature learning is a major advantage of deep learning."
   },
   {
     "question": "What can be used when comparing two algorithms?",
@@ -227,7 +249,8 @@
       "Performance measures.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "When comparing machine learning algorithms, various metrics are used to evaluate their performance. Option (a) 'divergence of accuracy' is not a standard term. Option (b) 'overconfidence intervals' is not a standard comparison method. Option (c) is correct - performance measures include accuracy, precision, recall, F1-score, ROC-AUC, cross-validation results, computational time, and memory usage. These standardized metrics allow objective comparison between different algorithms on the same dataset."
   },
   {
     "question": "What are the advantages of going in depth in an ANN?",
@@ -237,7 +260,8 @@
       "We avoid underfitting the model.",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "d",
+    "explanation": "This question has problematic options regarding deep networks. Option (a) is incorrect - deeper networks are actually more prone to overfitting, not less. Option (b) is wrong - deeper networks are slower, not faster. Option (c) is misleading - while deeper networks can model more complex functions, they can also overfit easily. The real advantages of depth include: hierarchical feature learning, better representation capacity, and ability to model complex functions. However, they require careful regularization and more data to train properly."
   },
   {
     "question": "How is the objective of a machine learning algorithm typically represented?",
@@ -247,7 +271,8 @@
       "Distributions of probability",
       "A set of non-symbolic rules."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "Machine learning objectives are mathematically formulated to enable optimization. Option (a) is incorrect - database tables store data, not objectives. Option (b) is correct - objectives are represented as numeric functions (loss functions, cost functions, objective functions) that can be minimized or maximized. Examples include mean squared error, cross-entropy, likelihood functions. Option (c) is partially relevant but too specific. Option (d) is incorrect - symbolic rules are not the typical representation. Numeric functions allow gradient-based optimization."
   },
   {
     "question": "In order to overcome the perceptron's limits, we can:",
@@ -257,7 +282,8 @@
       "Use neurons with a continuous threshold.",
       "Applying the glitter property to the perceptron's activation function improves its ability to learn."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "The perceptron has limitations, particularly its inability to solve non-linearly separable problems like XOR. Option (a) is nonsensical - RAM doesn't affect neuron processing. Option (b) is incorrect - the limitations can be overcome. Option (c) is correct - using continuous activation functions (like sigmoid) instead of hard thresholds enables: 1) gradient-based learning, 2) multi-layer networks, 3) solving non-linearly separable problems. Option (d) references a non-existent 'glitter property'. The key insight is that continuous, differentiable activation functions enable backpropagation and multi-layer learning."
   },
   {
     "question": "The vanishing gradients during backpropagation is:",
@@ -267,7 +293,8 @@
       "A problem typical when the network has too many hidden layers",
       "None of the above."
     ],
-    "correct": "c"
+    "correct": "c",
+    "explanation": "Vanishing gradients is a significant problem in deep neural networks. Option (a) is incorrect - it's a problem, not an advantage, as it slows or prevents learning. Option (b) is wrong - when gradients vanish, weights don't update properly, severely affecting training. Option (c) is correct - vanishing gradients typically occur in deep networks where gradients become exponentially smaller as they propagate backward through many layers, especially with activation functions like sigmoid/tanh that have small derivatives in saturation regions. This makes training deep networks difficult."
   },
   {
     "question": "What problems can be solved with machine learning?",
@@ -277,7 +304,8 @@
       "Creative problems that require innovation",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "Machine learning is best suited for problems with specific characteristics. Option (a) is incorrect - ethical/moral problems require human judgment and values, not algorithmic solutions. Option (b) is correct - ML excels at pattern recognition, classification, prediction, and optimization problems where historical data can inform future decisions. Planning (pathfinding, resource allocation) and classification (image recognition, spam detection) are core ML applications. Option (c) is debatable - while ML can assist creativity, true innovation often requires human insight."
   },
   {
     "question": "The harmonic mean between precision and recall is:",
@@ -287,7 +315,8 @@
       "A metric used to evaluate the trade-off between precision and recall in deterministic algorithms.",
       "None of the above."
     ],
-    "correct": "b"
+    "correct": "b",
+    "explanation": "The harmonic mean of precision and recall is a fundamental metric in machine learning evaluation. Option (a) is incorrect - it's not related to clustering distance measures. Option (b) is correct - the F1 score is defined as F1 = 2 * (precision * recall) / (precision + recall), which is the harmonic mean of precision and recall. It provides a single metric that balances both precision and recall. Option (c) is incorrect - it's not specific to deterministic algorithms and is more than just evaluating trade-offs."
   },
   {
     "question": "The information gain ratio:",
