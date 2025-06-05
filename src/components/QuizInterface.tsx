@@ -40,6 +40,7 @@ interface QuizInterfaceProps {
   onNext: () => void;
   onExplain: (questionIndex: number) => void;
   onResumePractice: () => void;
+  onViewModeContinue: () => void;
   onToggleInfoExplanation: () => void;
   isCorrectAnswer: (
     answer: string | string[] | Record<string, string | number>,
@@ -76,6 +77,7 @@ export function QuizInterface({
   onNext,
   onExplain,
   onResumePractice,
+  onViewModeContinue,
   onToggleInfoExplanation,
   isCorrectAnswer,
 }: QuizInterfaceProps) {
@@ -556,28 +558,26 @@ export function QuizInterface({
               <>
                 {/* Show different buttons based on view mode after submission */}
                 {isViewMode ? (
-                  <button
-                    onClick={onResumePractice}
-                    className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                  >
-                    Resume Practice
-                  </button>
+                  <>
+                    <button
+                      onClick={onViewModeContinue}
+                      className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-green-light)] text-[var(--ios-green)]"
+                    >
+                      Continue Viewing
+                    </button>
+                    <button
+                      onClick={onResumePractice}
+                      className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
+                    >
+                      Resume Practice
+                    </button>
+                  </>
                 ) : (
                   <button
                     onClick={onNext}
                     className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                   >
                     Next Question
-                  </button>
-                )}
-
-                {/* In view mode, also show Continue button after submission */}
-                {isViewMode && (
-                  <button
-                    onClick={onNext}
-                    className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-green-light)] text-[var(--ios-green)]"
-                  >
-                    Continue
                   </button>
                 )}
               </>

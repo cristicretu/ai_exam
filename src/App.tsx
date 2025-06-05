@@ -538,6 +538,19 @@ function App() {
     }
   };
 
+  // Add handler for continuing in view mode
+  const handleViewModeContinue = () => {
+    // Move to next question but stay in view mode
+    setCurrentQuestionIndex((prev) => prev + 1);
+    setSelectedAnswers([]);
+    setTextAnswer("");
+    setOrderingAnswers({});
+    setMatchingAnswers({});
+    setIsAnswerSubmitted(false);
+    setShowInfoExplanation(false);
+    // Stay in view mode (don't change setIsViewMode)
+  };
+
   if (!questions.length) {
     return <LoadingScreen containerClass={containerClass} />;
   }
@@ -615,6 +628,7 @@ function App() {
         onNext={handleNext}
         onExplain={handleExplain}
         onResumePractice={handleResumePractice}
+        onViewModeContinue={handleViewModeContinue}
         onToggleInfoExplanation={() =>
           setShowInfoExplanation(!showInfoExplanation)
         }
