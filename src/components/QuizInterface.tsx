@@ -103,6 +103,35 @@ export function QuizInterface({
 
   const questionType = getQuestionType();
 
+  // For matching questions, get left and right items
+  const getMatchingItems = () => {
+    if (questionType !== "matching") return { leftItems: [], rightItems: [] };
+
+    if (typeof currentQuestion.correct === "object") {
+      // Use the correct object keys as left items and values as right items
+      const correctObj = currentQuestion.correct as Record<string, string>;
+      const leftItems = Object.keys(correctObj);
+      const rightItems = Array.from(new Set(Object.values(correctObj)));
+      return { leftItems, rightItems };
+    } else {
+      // Fallback: parse from answers array (format: "Left - Right")
+      const leftItems: string[] = [];
+      const rightItems: string[] = [];
+
+      currentQuestion.answers.forEach((answer) => {
+        const parts = answer.split(" - ");
+        if (parts.length === 2) {
+          leftItems.push(parts[0].trim());
+          rightItems.push(parts[1].trim());
+        }
+      });
+
+      return { leftItems, rightItems: Array.from(new Set(rightItems)) };
+    }
+  };
+
+  const { leftItems, rightItems } = getMatchingItems();
+
   // Focus input when question changes for text input questions
   useEffect(() => {
     if (currentQuestion && currentQuestion.answers.length === 0) {
@@ -321,46 +350,135 @@ export function QuizInterface({
                 )}
 
                 {questionType === "matching" && (
-                  // Matching questions
+                  // Matching questions - Two column interface
                   <div className="space-y-3">
                     <p className="text-[15px] text-[var(--ios-text-secondary)] mb-4">
-                      Match each item with its corresponding value:
+                      Click items from both columns to create matches. Click a
+                      matched item to remove its connection:
                     </p>
-                    {currentQuestion.answers.map((item, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.2, delay: index * 0.05 }}
-                        className="flex items-center gap-3 p-4 rounded-[14px] bg-[var(--ios-background)]"
-                      >
-                        <span className="flex-1 text-[17px]">{item}</span>
-                        <input
-                          type="text"
-                          value={matchingAnswers[item] || ""}
-                          onChange={(e) =>
-                            onMatchingAnswerChange(item, e.target.value)
-                          }
-                          disabled={isAnswerSubmitted}
-                          placeholder="Enter match"
-                          className={`w-32 py-2 px-3 rounded-[8px] text-[15px] border border-[var(--ios-border)]
-                            ${
-                              isAnswerSubmitted &&
-                              typeof currentQuestion.correct === "object" &&
-                              (
-                                currentQuestion.correct as Record<
-                                  string,
-                                  string
-                                >
-                              )[item] === matchingAnswers[item]
-                                ? "bg-[var(--ios-green-light)] text-[var(--ios-green)] border-[var(--ios-green)]"
-                                : isAnswerSubmitted && matchingAnswers[item]
-                                ? "bg-[var(--ios-red-light)] text-[var(--ios-red)] border-[var(--ios-red)]"
-                                : "bg-[var(--ios-background)]"
-                            }`}
-                        />
-                      </motion.div>
-                    ))}
+                    <div className="grid grid-cols-2 gap-6">
+                      {/* Left Column */}
+                      <div className="space-y-2">
+                        <h4 className="text-[15px] font-medium text-[var(--ios-text-secondary)] mb-3">
+                          Items
+                        </h4>
+                        {leftItems.map((leftItem, index) => (
+                          <motion.button
+                            key={index}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.2,
+                              delay: index * 0.05,
+                            }}
+                            onClick={() => {
+                              if (!isAnswerSubmitted) {
+                                const currentMatch = matchingAnswers[leftItem];
+                                if (currentMatch) {
+                                  // Remove existing match
+                                  onMatchingAnswerChange(leftItem, "");
+                                }
+                              }
+                            }}
+                            disabled={isAnswerSubmitted}
+                            className={`w-full text-left py-3 px-4 rounded-[12px] text-[16px] transition-all border
+                                ${
+                                  matchingAnswers[leftItem]
+                                    ? "bg-[var(--ios-blue-light)] text-[var(--ios-blue)] border-[var(--ios-blue)]"
+                                    : "bg-[var(--ios-background)] border-[var(--ios-border)] hover:bg-[var(--ios-blue-light)] hover:text-[var(--ios-blue)]"
+                                }
+                                ${
+                                  isAnswerSubmitted &&
+                                  typeof currentQuestion.correct === "object" &&
+                                  (
+                                    currentQuestion.correct as Record<
+                                      string,
+                                      string
+                                    >
+                                  )[leftItem] === matchingAnswers[leftItem]
+                                    ? "bg-[var(--ios-green-light)] text-[var(--ios-green)] border-[var(--ios-green)]"
+                                    : isAnswerSubmitted &&
+                                      matchingAnswers[leftItem]
+                                    ? "bg-[var(--ios-red-light)] text-[var(--ios-red)] border-[var(--ios-red)]"
+                                    : ""
+                                }`}
+                          >
+                            {leftItem}
+                            {matchingAnswers[leftItem] && (
+                              <div className="text-[13px] opacity-70 mt-1">
+                                → {matchingAnswers[leftItem]}
+                              </div>
+                            )}
+                          </motion.button>
+                        ))}
+                      </div>
+
+                      {/* Right Column */}
+                      <div className="space-y-2">
+                        <h4 className="text-[15px] font-medium text-[var(--ios-text-secondary)] mb-3">
+                          Matches
+                        </h4>
+                        {rightItems.map((rightItem, index) => (
+                          <motion.button
+                            key={index}
+                            initial={{ opacity: 0, x: 10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: 0.2,
+                              delay: index * 0.05,
+                            }}
+                            onClick={() => {
+                              if (!isAnswerSubmitted) {
+                                // Find the first unmatched left item and match it
+                                const unmatchedLeft = leftItems.find(
+                                  (leftItem) => !matchingAnswers[leftItem]
+                                );
+                                if (unmatchedLeft) {
+                                  // Remove any existing match for this right item
+                                  const currentLeftWithThisRight = Object.keys(
+                                    matchingAnswers
+                                  ).find(
+                                    (key) => matchingAnswers[key] === rightItem
+                                  );
+                                  if (currentLeftWithThisRight) {
+                                    onMatchingAnswerChange(
+                                      currentLeftWithThisRight,
+                                      ""
+                                    );
+                                  }
+                                  // Create new match
+                                  onMatchingAnswerChange(
+                                    unmatchedLeft,
+                                    rightItem
+                                  );
+                                }
+                              }
+                            }}
+                            disabled={isAnswerSubmitted}
+                            className={`w-full text-left py-3 px-4 rounded-[12px] text-[16px] transition-all border
+                                ${
+                                  Object.values(matchingAnswers).includes(
+                                    rightItem
+                                  )
+                                    ? "bg-[var(--ios-blue-light)] text-[var(--ios-blue)] border-[var(--ios-blue)]"
+                                    : "bg-[var(--ios-background)] border-[var(--ios-border)] hover:bg-[var(--ios-blue-light)] hover:text-[var(--ios-blue)]"
+                                }`}
+                          >
+                            {rightItem}
+                            {Object.values(matchingAnswers).includes(
+                              rightItem
+                            ) && (
+                              <div className="text-[13px] opacity-70 mt-1">
+                                ←{" "}
+                                {Object.keys(matchingAnswers).find(
+                                  (key) => matchingAnswers[key] === rightItem
+                                )}
+                              </div>
+                            )}
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -424,7 +542,7 @@ export function QuizInterface({
                           currentQuestion.answers.length
                         : questionType === "matching"
                         ? Object.keys(matchingAnswers).length !==
-                          currentQuestion.answers.length
+                          leftItems.length
                         : true
                     }
                     className={`px-7 py-2.5 rounded-[14px] text-[17px] transition-all
@@ -437,7 +555,7 @@ export function QuizInterface({
                             currentQuestion.answers.length) ||
                         (questionType === "matching" &&
                           Object.keys(matchingAnswers).length !==
-                            currentQuestion.answers.length)
+                            leftItems.length)
                           ? "bg-[var(--ios-background)] text-[var(--ios-text-secondary)]"
                           : "bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                       }`}
