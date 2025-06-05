@@ -1,7 +1,7 @@
 interface Question {
   question: string;
   answers: string[];
-  correct: string;
+  correct: string | Record<string, string | number>;
   image?: string;
   explanation?: string;
 }
@@ -36,6 +36,7 @@ export function ReviewScreen({
                   <div
                     key={i}
                     className={`py-3 px-4 rounded-[14px] text-[15px] ${
+                      typeof question.correct === "string" &&
                       answer === question.correct
                         ? "bg-[var(--ios-green-light)] text-[var(--ios-green)]"
                         : answer === userAnswer

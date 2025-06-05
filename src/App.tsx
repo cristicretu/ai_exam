@@ -20,7 +20,7 @@ import questionsData from "../public/questions.json";
 interface Question {
   question: string;
   answers: string[];
-  correct: string; // Can be like "a", "bc", "ad", or a direct answer
+  correct: string | Record<string, string | number>; // Can be like "a", "bc", "ad", or a direct answer, or an object for ordering/matching
   image?: string; // Optional image URL
   explanation?: string; // Explanation from JSON data
 }
@@ -46,6 +46,12 @@ function App() {
   const [answeredQuestions, setAnsweredQuestions] = useState<Set<number>>(
     new Set()
   );
+  const [orderingAnswers, setOrderingAnswers] = useState<
+    Record<string, number>
+  >({});
+  const [matchingAnswers, setMatchingAnswers] = useState<
+    Record<string, string>
+  >({});
   const [sessions, setSessions] = useState<Session[]>([]);
   const [currentSession, setCurrentSession] = useState<Session | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -162,6 +168,10 @@ function App() {
     setShowReview(false);
     setGameOver(false);
     setAnsweredQuestions(new Set());
+    setSelectedAnswers([]);
+    setTextAnswer("");
+    setOrderingAnswers({});
+    setMatchingAnswers({});
   };
 
   const currentQuestion = currentSession
@@ -180,13 +190,57 @@ function App() {
     }
   };
 
+  const handleOrderingAnswerChange = (item: string, order: number) => {
+    if (!isAnswerSubmitted) {
+      setOrderingAnswers((prev) => ({
+        ...prev,
+        [item]: order,
+      }));
+    }
+  };
+
+  const handleMatchingAnswerChange = (item: string, match: string) => {
+    if (!isAnswerSubmitted) {
+      setMatchingAnswers((prev) => ({
+        ...prev,
+        [item]: match,
+      }));
+    }
+  };
+
   const isCorrectAnswer = (
-    answer: string | string[],
+    answer: string | string[] | Record<string, string | number>,
     question: Question
   ): boolean => {
+    // Check if this is an ordering or matching question
+    if (typeof question.correct === "object") {
+      if (typeof answer === "object" && !Array.isArray(answer)) {
+        // For ordering/matching questions, compare the answer object with correct object
+        const correctObj = question.correct as Record<string, string | number>;
+        const answerObj = answer as Record<string, string | number>;
+
+        // Check if all keys match and values are correct
+        const correctKeys = Object.keys(correctObj);
+        const answerKeys = Object.keys(answerObj);
+
+        if (correctKeys.length !== answerKeys.length) return false;
+
+        for (const key of correctKeys) {
+          if (!(key in answerObj) || answerObj[key] !== correctObj[key]) {
+            return false;
+          }
+        }
+        return true;
+      }
+      return false;
+    }
+
+    // Original logic for string-based correct answers
+    const correctStr = question.correct as string;
+
     if (question.answers.length === 0) {
       // For text input questions
-      return answer.toString().toLowerCase() === question.correct.toLowerCase();
+      return answer.toString().toLowerCase() === correctStr.toLowerCase();
     }
 
     // For multiple choice questions
@@ -197,38 +251,57 @@ function App() {
         .sort()
         .join("");
       // Sort the correct letters to match regardless of order
-      const correctLetters = question.correct.split("").sort().join("");
+      const correctLetters = correctStr.split("").sort().join("");
       return selectedLetters === correctLetters;
     } else {
-      const answerIndex = question.answers.indexOf(answer);
-      const correctLetters = question.correct.split("");
+      const answerIndex = question.answers.indexOf(answer as string);
+      const correctLetters = correctStr.split("");
       return correctLetters.includes(String.fromCharCode(97 + answerIndex));
     }
   };
 
   const handleSubmit = async () => {
-    if ((!selectedAnswers.length && !textAnswer) || isAnswerSubmitted) return;
+    // Check if we have any answers
+    const hasAnswer =
+      selectedAnswers.length > 0 ||
+      textAnswer.trim() !== "" ||
+      Object.keys(orderingAnswers).length > 0 ||
+      Object.keys(matchingAnswers).length > 0;
+
+    if (!hasAnswer || isAnswerSubmitted) return;
 
     setIsAnswerSubmitted(true);
 
     if (!answeredQuestions.has(currentQuestionIndex)) {
-      if (currentQuestion.answers.length === 0) {
-        // Text input question
-        if (isCorrectAnswer(textAnswer, currentQuestion)) {
-          setScore((prev) => prev + 1);
+      let userAnswer: string | string[] | Record<string, string | number>;
+      let userAnswerDisplay: string;
+
+      if (typeof currentQuestion.correct === "object") {
+        // Ordering or matching question
+        if (Object.keys(orderingAnswers).length > 0) {
+          userAnswer = orderingAnswers;
+          userAnswerDisplay = JSON.stringify(orderingAnswers);
         } else {
-          setWrongAnswers((prev) => [...prev, [currentQuestion, textAnswer]]);
+          userAnswer = matchingAnswers;
+          userAnswerDisplay = JSON.stringify(matchingAnswers);
         }
+      } else if (currentQuestion.answers.length === 0) {
+        // Text input question
+        userAnswer = textAnswer;
+        userAnswerDisplay = textAnswer;
       } else {
         // Multiple choice question
-        if (isCorrectAnswer(selectedAnswers, currentQuestion)) {
-          setScore((prev) => prev + 1);
-        } else {
-          setWrongAnswers((prev) => [
-            ...prev,
-            [currentQuestion, selectedAnswers.join(", ")],
-          ]);
-        }
+        userAnswer = selectedAnswers;
+        userAnswerDisplay = selectedAnswers.join(", ");
+      }
+
+      if (isCorrectAnswer(userAnswer, currentQuestion)) {
+        setScore((prev) => prev + 1);
+      } else {
+        setWrongAnswers((prev) => [
+          ...prev,
+          [currentQuestion, userAnswerDisplay],
+        ]);
       }
       setAnsweredQuestions((prev) => new Set(prev).add(currentQuestionIndex));
     }
@@ -241,7 +314,9 @@ function App() {
       const explanation = await getExplanation(
         question.question,
         answer,
-        question.correct,
+        typeof question.correct === "object"
+          ? JSON.stringify(question.correct)
+          : question.correct,
         question.answers
       );
       newExplanations[parseInt(index)] = explanation;
@@ -261,6 +336,8 @@ function App() {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedAnswers([]);
       setTextAnswer("");
+      setOrderingAnswers({});
+      setMatchingAnswers({});
       setIsAnswerSubmitted(false);
     } else {
       setGameOver(true);
@@ -272,6 +349,9 @@ function App() {
       setDirection(-1);
       setCurrentQuestionIndex((prev) => prev - 1);
       setSelectedAnswers([]);
+      setTextAnswer("");
+      setOrderingAnswers({});
+      setMatchingAnswers({});
       setIsAnswerSubmitted(false);
     }
   };
@@ -383,13 +463,30 @@ function App() {
     setLoadingExplanations((prev) => ({ ...prev, [questionIndex]: true }));
 
     const question = questions[questionIndex];
-    const userAnswer = selectedAnswers[questionIndex] || textAnswer;
+    let userAnswer: string;
+
+    if (typeof question.correct === "object") {
+      // Ordering or matching question
+      if (Object.keys(orderingAnswers).length > 0) {
+        userAnswer = JSON.stringify(orderingAnswers);
+      } else {
+        userAnswer = JSON.stringify(matchingAnswers);
+      }
+    } else if (question.answers.length === 0) {
+      // Text input question
+      userAnswer = textAnswer;
+    } else {
+      // Multiple choice question
+      userAnswer = selectedAnswers.join(", ");
+    }
 
     try {
       const explanation = await getExplanation(
         question.question,
         userAnswer,
-        question.correct,
+        typeof question.correct === "object"
+          ? JSON.stringify(question.correct)
+          : question.correct,
         question.answers
       );
       setExplanations((prev) => ({ ...prev, [questionIndex]: explanation }));
@@ -421,6 +518,8 @@ function App() {
     setCurrentQuestionIndex(index);
     setSelectedAnswers([]);
     setTextAnswer("");
+    setOrderingAnswers({});
+    setMatchingAnswers({});
     setIsAnswerSubmitted(false);
     setShowInfoExplanation(false);
     setIsViewMode(true);
@@ -495,6 +594,8 @@ function App() {
         totalQuestions={currentSession?.totalQuestions || questions.length}
         selectedAnswers={selectedAnswers}
         textAnswer={textAnswer}
+        orderingAnswers={orderingAnswers}
+        matchingAnswers={matchingAnswers}
         isAnswerSubmitted={isAnswerSubmitted}
         score={score}
         direction={direction}
@@ -508,6 +609,8 @@ function App() {
         onToggleDarkMode={toggleDarkMode}
         onAnswerSelect={handleAnswerSelect}
         onTextAnswerChange={setTextAnswer}
+        onOrderingAnswerChange={handleOrderingAnswerChange}
+        onMatchingAnswerChange={handleMatchingAnswerChange}
         onSubmit={handleSubmit}
         onNext={handleNext}
         onExplain={handleExplain}

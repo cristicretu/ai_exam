@@ -3,7 +3,7 @@ import { useEffect } from "react";
 interface Question {
   question: string;
   answers: string[];
-  correct: string;
+  correct: string | Record<string, string | number>;
   image?: string;
   explanation?: string;
 }

@@ -6,7 +6,7 @@ import ReactMarkdown from "react-markdown";
 interface Question {
   question: string;
   answers: string[];
-  correct: string;
+  correct: string | Record<string, string | number>;
   image?: string;
   explanation?: string;
 }
@@ -19,6 +19,8 @@ interface QuizInterfaceProps {
   totalQuestions: number;
   selectedAnswers: string[];
   textAnswer: string;
+  orderingAnswers: Record<string, number>;
+  matchingAnswers: Record<string, string>;
   isAnswerSubmitted: boolean;
   score: number;
   direction: number;
@@ -32,12 +34,17 @@ interface QuizInterfaceProps {
   onToggleDarkMode: () => void;
   onAnswerSelect: (answer: string) => void;
   onTextAnswerChange: (value: string) => void;
+  onOrderingAnswerChange: (item: string, order: number) => void;
+  onMatchingAnswerChange: (item: string, match: string) => void;
   onSubmit: () => void;
   onNext: () => void;
   onExplain: (questionIndex: number) => void;
   onResumePractice: () => void;
   onToggleInfoExplanation: () => void;
-  isCorrectAnswer: (answer: string | string[], question: Question) => boolean;
+  isCorrectAnswer: (
+    answer: string | string[] | Record<string, string | number>,
+    question: Question
+  ) => boolean;
 }
 
 export function QuizInterface({
@@ -48,6 +55,8 @@ export function QuizInterface({
   totalQuestions,
   selectedAnswers,
   textAnswer,
+  orderingAnswers,
+  matchingAnswers,
   isAnswerSubmitted,
   score,
   direction,
@@ -61,6 +70,8 @@ export function QuizInterface({
   onToggleDarkMode,
   onAnswerSelect,
   onTextAnswerChange,
+  onOrderingAnswerChange,
+  onMatchingAnswerChange,
   onSubmit,
   onNext,
   onExplain,
@@ -69,6 +80,28 @@ export function QuizInterface({
   isCorrectAnswer,
 }: QuizInterfaceProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Determine question type
+  const getQuestionType = () => {
+    if (typeof currentQuestion.correct === "object") {
+      const correctObj = currentQuestion.correct as Record<
+        string,
+        string | number
+      >;
+      const firstValue = Object.values(correctObj)[0];
+      if (typeof firstValue === "number") {
+        return "ordering";
+      } else {
+        return "matching";
+      }
+    } else if (currentQuestion.answers.length === 0) {
+      return "text";
+    } else {
+      return "multiple-choice";
+    }
+  };
+
+  const questionType = getQuestionType();
 
   // Focus input when question changes for text input questions
   useEffect(() => {
@@ -161,7 +194,7 @@ export function QuizInterface({
               )}
 
               <div className="space-y-3">
-                {currentQuestion.answers.length > 0 ? (
+                {questionType === "multiple-choice" &&
                   // Multiple choice answers
                   currentQuestion.answers.map((answer, index) => (
                     <motion.button
@@ -195,8 +228,9 @@ export function QuizInterface({
                     >
                       {String.fromCharCode(97 + index)}) {answer}
                     </motion.button>
-                  ))
-                ) : (
+                  ))}
+
+                {questionType === "text" && (
                   // Text input for questions without answers
                   <div className="space-y-2">
                     <input
@@ -231,9 +265,102 @@ export function QuizInterface({
                     {isAnswerSubmitted &&
                       !isCorrectAnswer(textAnswer, currentQuestion) && (
                         <p className="text-[var(--ios-red)] text-[15px]">
-                          Correct answer: {currentQuestion.correct}
+                          Correct answer: {currentQuestion.correct as string}
                         </p>
                       )}
+                  </div>
+                )}
+
+                {questionType === "ordering" && (
+                  // Ordering questions
+                  <div className="space-y-3">
+                    <p className="text-[15px] text-[var(--ios-text-secondary)] mb-4">
+                      Assign the proper order number to each step:
+                    </p>
+                    {currentQuestion.answers.map((item, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2, delay: index * 0.05 }}
+                        className="flex items-center gap-3 p-4 rounded-[14px] bg-[var(--ios-background)]"
+                      >
+                        <span className="flex-1 text-[17px]">{item}</span>
+                        <input
+                          type="number"
+                          min="1"
+                          max={currentQuestion.answers.length}
+                          value={orderingAnswers[item] || ""}
+                          onChange={(e) =>
+                            onOrderingAnswerChange(
+                              item,
+                              parseInt(e.target.value) || 0
+                            )
+                          }
+                          disabled={isAnswerSubmitted}
+                          placeholder="Order"
+                          className={`w-20 py-2 px-3 rounded-[8px] text-[15px] text-center border border-[var(--ios-border)]
+                            ${
+                              isAnswerSubmitted &&
+                              typeof currentQuestion.correct === "object" &&
+                              (
+                                currentQuestion.correct as Record<
+                                  string,
+                                  number
+                                >
+                              )[item] === orderingAnswers[item]
+                                ? "bg-[var(--ios-green-light)] text-[var(--ios-green)] border-[var(--ios-green)]"
+                                : isAnswerSubmitted && orderingAnswers[item]
+                                ? "bg-[var(--ios-red-light)] text-[var(--ios-red)] border-[var(--ios-red)]"
+                                : "bg-[var(--ios-background)]"
+                            }`}
+                        />
+                      </motion.div>
+                    ))}
+                  </div>
+                )}
+
+                {questionType === "matching" && (
+                  // Matching questions
+                  <div className="space-y-3">
+                    <p className="text-[15px] text-[var(--ios-text-secondary)] mb-4">
+                      Match each item with its corresponding value:
+                    </p>
+                    {currentQuestion.answers.map((item, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2, delay: index * 0.05 }}
+                        className="flex items-center gap-3 p-4 rounded-[14px] bg-[var(--ios-background)]"
+                      >
+                        <span className="flex-1 text-[17px]">{item}</span>
+                        <input
+                          type="text"
+                          value={matchingAnswers[item] || ""}
+                          onChange={(e) =>
+                            onMatchingAnswerChange(item, e.target.value)
+                          }
+                          disabled={isAnswerSubmitted}
+                          placeholder="Enter match"
+                          className={`w-32 py-2 px-3 rounded-[8px] text-[15px] border border-[var(--ios-border)]
+                            ${
+                              isAnswerSubmitted &&
+                              typeof currentQuestion.correct === "object" &&
+                              (
+                                currentQuestion.correct as Record<
+                                  string,
+                                  string
+                                >
+                              )[item] === matchingAnswers[item]
+                                ? "bg-[var(--ios-green-light)] text-[var(--ios-green)] border-[var(--ios-green)]"
+                                : isAnswerSubmitted && matchingAnswers[item]
+                                ? "bg-[var(--ios-red-light)] text-[var(--ios-red)] border-[var(--ios-red)]"
+                                : "bg-[var(--ios-background)]"
+                            }`}
+                        />
+                      </motion.div>
+                    ))}
                   </div>
                 )}
               </div>
@@ -264,7 +391,13 @@ export function QuizInterface({
               <>
                 {isAnswerSubmitted &&
                   !isCorrectAnswer(
-                    selectedAnswers.length ? selectedAnswers : textAnswer,
+                    questionType === "multiple-choice"
+                      ? selectedAnswers
+                      : questionType === "text"
+                      ? textAnswer
+                      : questionType === "ordering"
+                      ? orderingAnswers
+                      : matchingAnswers,
                     currentQuestion
                   ) &&
                   (!explanations[currentQuestionIndex] ? (
@@ -282,17 +415,29 @@ export function QuizInterface({
                   <button
                     onClick={onSubmit}
                     disabled={
-                      currentQuestion.answers.length > 0
+                      questionType === "multiple-choice"
                         ? selectedAnswers.length === 0
-                        : !textAnswer
+                        : questionType === "text"
+                        ? !textAnswer.trim()
+                        : questionType === "ordering"
+                        ? Object.keys(orderingAnswers).length !==
+                          currentQuestion.answers.length
+                        : questionType === "matching"
+                        ? Object.keys(matchingAnswers).length !==
+                          currentQuestion.answers.length
+                        : true
                     }
                     className={`px-7 py-2.5 rounded-[14px] text-[17px] transition-all
                       ${
-                        (
-                          currentQuestion.answers.length > 0
-                            ? selectedAnswers.length === 0
-                            : !textAnswer
-                        )
+                        (questionType === "multiple-choice" &&
+                          selectedAnswers.length === 0) ||
+                        (questionType === "text" && !textAnswer.trim()) ||
+                        (questionType === "ordering" &&
+                          Object.keys(orderingAnswers).length !==
+                            currentQuestion.answers.length) ||
+                        (questionType === "matching" &&
+                          Object.keys(matchingAnswers).length !==
+                            currentQuestion.answers.length)
                           ? "bg-[var(--ios-background)] text-[var(--ios-text-secondary)]"
                           : "bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                       }`}
