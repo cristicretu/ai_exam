@@ -27,8 +27,6 @@ interface QuizInterfaceProps {
   focusedAnswerIndex: number;
   isDark: boolean;
   isViewMode: boolean;
-  explanations: Record<number, string>;
-  loadingExplanations: Record<number, boolean>;
   showInfoExplanation: boolean;
   onPrevious: () => void;
   onToggleDarkMode: () => void;
@@ -38,7 +36,7 @@ interface QuizInterfaceProps {
   onMatchingAnswerChange: (item: string, match: string) => void;
   onSubmit: () => void;
   onNext: () => void;
-  onExplain: (questionIndex: number) => void;
+  onExplainInChat: () => void;
   onResumePractice: () => void;
   onViewModeContinue: () => void;
   onToggleInfoExplanation: () => void;
@@ -64,8 +62,6 @@ export function QuizInterface({
   focusedAnswerIndex,
   isDark,
   isViewMode,
-  explanations,
-  loadingExplanations,
   showInfoExplanation,
   onPrevious,
   onToggleDarkMode,
@@ -75,7 +71,7 @@ export function QuizInterface({
   onMatchingAnswerChange,
   onSubmit,
   onNext,
-  onExplain,
+  onExplainInChat,
   onResumePractice,
   onViewModeContinue,
   onToggleInfoExplanation,
@@ -143,12 +139,10 @@ export function QuizInterface({
 
   return (
     <div
-      className={`${containerClass} flex flex-col items-center justify-center p-4`}
+      className={`${containerClass} flex-1 min-h-0 h-full flex flex-col items-center justify-center p-4 text-[var(--ios-text)] `}
     >
-      <div
-        className={`w-full max-w-3xl ${cardClass} rounded-[18px] overflow-hidden shadow-lg`}
-      >
-        <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--ios-border)]">
+      <div className={`w-full h-full `}>
+        <div className="py-2 flex items-center justify-between border-b border-[var(--ios-border)]">
           <button
             onClick={onPrevious}
             className={`flex items-center text-[var(--ios-blue)] transition-opacity ${
@@ -499,7 +493,7 @@ export function QuizInterface({
             </div>
           )}
           <div className="flex gap-2">
-            {/* Always show main action buttons (submit/next/explain) regardless of view mode */}
+            {/* Always show main action buttons (submit/next/explain) regardless of view mode 
             {isAnswerSubmitted &&
               !isCorrectAnswer(
                 questionType === "multiple-choice"
@@ -510,18 +504,15 @@ export function QuizInterface({
                   ? orderingAnswers
                   : matchingAnswers,
                 currentQuestion
-              ) &&
-              (!explanations[currentQuestionIndex] ? (
+              ) && (
                 <button
-                  onClick={() => onExplain(currentQuestionIndex)}
-                  disabled={loadingExplanations[currentQuestionIndex]}
+                  onClick={onExplainInChat}
                   className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                 >
-                  {loadingExplanations[currentQuestionIndex]
-                    ? "Loading..."
-                    : "Explain"}
+                  Explain in Chat
                 </button>
-              ) : null)}
+              )}
+                */}
 
             {!isAnswerSubmitted ? (
               <button
@@ -584,16 +575,6 @@ export function QuizInterface({
             )}
           </div>
         </div>
-
-        {isAnswerSubmitted && explanations[currentQuestionIndex] && (
-          <div className="px-6 pb-4">
-            <div className="explanation incorrect prose dark:prose-invert max-w-none">
-              <ReactMarkdown>
-                {explanations[currentQuestionIndex]}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

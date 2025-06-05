@@ -13,6 +13,7 @@ import { ReviewScreen } from "./components/ReviewScreen";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { HelpDialog } from "./components/HelpDialog";
 import { ControlPanel } from "./components/ControlPanel";
+import { ChatInterface } from "./components/ChatInterface";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { questionCache } from "./utils/questionCache";
 import questionsData from "../public/questions.json";
@@ -106,8 +107,17 @@ function App() {
   }, []);
 
   useEffect(() => {
-    // Check system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    // Check for saved theme preference, fallback to system preference
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      const isDarkMode = savedTheme === "dark";
+      setIsDark(isDarkMode);
+      if (isDarkMode) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       setIsDark(true);
       document.documentElement.classList.add("dark");
     }
@@ -357,8 +367,12 @@ function App() {
   };
 
   const toggleDarkMode = () => {
-    setIsDark(!isDark);
+    const newIsDark = !isDark;
+    setIsDark(newIsDark);
     document.documentElement.classList.toggle("dark");
+
+    // Save theme preference to localStorage
+    localStorage.setItem("theme", newIsDark ? "dark" : "light");
   };
 
   // Use keyboard shortcuts hook
@@ -597,43 +611,82 @@ function App() {
     );
   }
 
+  // Determine if current answer is correct
+  const getUserAnswer = () => {
+    if (typeof currentQuestion.correct === "object") {
+      if (Object.keys(orderingAnswers).length > 0) {
+        return orderingAnswers;
+      } else {
+        return matchingAnswers;
+      }
+    } else if (currentQuestion.answers.length === 0) {
+      return textAnswer;
+    } else {
+      return selectedAnswers;
+    }
+  };
+
+  const currentUserAnswer = getUserAnswer();
+  const currentIsCorrect = isAnswerSubmitted
+    ? isCorrectAnswer(currentUserAnswer, currentQuestion)
+    : undefined;
+
   return (
     <>
-      <QuizInterface
-        containerClass={containerClass}
-        cardClass={cardClass}
-        currentQuestion={currentQuestion}
-        currentQuestionIndex={currentQuestionIndex}
-        totalQuestions={currentSession?.totalQuestions || questions.length}
-        selectedAnswers={selectedAnswers}
-        textAnswer={textAnswer}
-        orderingAnswers={orderingAnswers}
-        matchingAnswers={matchingAnswers}
-        isAnswerSubmitted={isAnswerSubmitted}
-        score={score}
-        direction={direction}
-        focusedAnswerIndex={focusedAnswerIndex}
-        isDark={isDark}
-        isViewMode={isViewMode}
-        explanations={explanations}
-        loadingExplanations={loadingExplanations}
-        showInfoExplanation={showInfoExplanation}
-        onPrevious={handlePrevious}
-        onToggleDarkMode={toggleDarkMode}
-        onAnswerSelect={handleAnswerSelect}
-        onTextAnswerChange={setTextAnswer}
-        onOrderingAnswerChange={handleOrderingAnswerChange}
-        onMatchingAnswerChange={handleMatchingAnswerChange}
-        onSubmit={handleSubmit}
-        onNext={handleNext}
-        onExplain={handleExplain}
-        onResumePractice={handleResumePractice}
-        onViewModeContinue={handleViewModeContinue}
-        onToggleInfoExplanation={() =>
-          setShowInfoExplanation(!showInfoExplanation)
-        }
-        isCorrectAnswer={isCorrectAnswer}
-      />
+      <div className={`${containerClass} p-8`}>
+        <div
+          className={`${cardClass} rounded-[18px] overflow-hidden shadow-lg flex h-[85vh] max-w-7xl mx-auto `}
+        >
+          <div className="w-[45%] flex flex-col h-full">
+            <QuizInterface
+              containerClass=""
+              cardClass=""
+              currentQuestion={currentQuestion}
+              currentQuestionIndex={currentQuestionIndex}
+              totalQuestions={
+                currentSession?.totalQuestions || questions.length
+              }
+              selectedAnswers={selectedAnswers}
+              textAnswer={textAnswer}
+              orderingAnswers={orderingAnswers}
+              matchingAnswers={matchingAnswers}
+              isAnswerSubmitted={isAnswerSubmitted}
+              score={score}
+              direction={direction}
+              focusedAnswerIndex={focusedAnswerIndex}
+              isDark={isDark}
+              isViewMode={isViewMode}
+              explanations={explanations}
+              loadingExplanations={loadingExplanations}
+              showInfoExplanation={showInfoExplanation}
+              onPrevious={handlePrevious}
+              onToggleDarkMode={toggleDarkMode}
+              onAnswerSelect={handleAnswerSelect}
+              onTextAnswerChange={setTextAnswer}
+              onOrderingAnswerChange={handleOrderingAnswerChange}
+              onMatchingAnswerChange={handleMatchingAnswerChange}
+              onSubmit={handleSubmit}
+              onNext={handleNext}
+              onExplain={handleExplain}
+              onResumePractice={handleResumePractice}
+              onViewModeContinue={handleViewModeContinue}
+              onToggleInfoExplanation={() =>
+                setShowInfoExplanation(!showInfoExplanation)
+              }
+              isCorrectAnswer={isCorrectAnswer}
+            />
+          </div>
+
+          <div className="w-[55%] h-full">
+            <ChatInterface
+              currentQuestion={currentQuestion}
+              currentQuestionIndex={currentQuestionIndex}
+              userAnswer={currentUserAnswer}
+              isCorrect={currentIsCorrect}
+            />
+          </div>
+        </div>
+      </div>
 
       <ControlPanel
         onSettingsClick={() => setIsSettingsOpen(true)}
