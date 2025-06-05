@@ -27,8 +27,6 @@ interface QuizInterfaceProps {
   focusedAnswerIndex: number;
   isDark: boolean;
   isViewMode: boolean;
-  explanations: Record<number, string>;
-  loadingExplanations: Record<number, boolean>;
   showInfoExplanation: boolean;
   onPrevious: () => void;
   onToggleDarkMode: () => void;
@@ -38,7 +36,7 @@ interface QuizInterfaceProps {
   onMatchingAnswerChange: (item: string, match: string) => void;
   onSubmit: () => void;
   onNext: () => void;
-  onExplain: (questionIndex: number) => void;
+  onExplainInChat: () => void;
   onResumePractice: () => void;
   onViewModeContinue: () => void;
   onToggleInfoExplanation: () => void;
@@ -64,8 +62,6 @@ export function QuizInterface({
   focusedAnswerIndex,
   isDark,
   isViewMode,
-  explanations,
-  loadingExplanations,
   showInfoExplanation,
   onPrevious,
   onToggleDarkMode,
@@ -75,7 +71,7 @@ export function QuizInterface({
   onMatchingAnswerChange,
   onSubmit,
   onNext,
-  onExplain,
+  onExplainInChat,
   onResumePractice,
   onViewModeContinue,
   onToggleInfoExplanation,
@@ -497,7 +493,7 @@ export function QuizInterface({
             </div>
           )}
           <div className="flex gap-2">
-            {/* Always show main action buttons (submit/next/explain) regardless of view mode */}
+            {/* Always show main action buttons (submit/next/explain) regardless of view mode 
             {isAnswerSubmitted &&
               !isCorrectAnswer(
                 questionType === "multiple-choice"
@@ -508,18 +504,15 @@ export function QuizInterface({
                   ? orderingAnswers
                   : matchingAnswers,
                 currentQuestion
-              ) &&
-              (!explanations[currentQuestionIndex] ? (
+              ) && (
                 <button
-                  onClick={() => onExplain(currentQuestionIndex)}
-                  disabled={loadingExplanations[currentQuestionIndex]}
+                  onClick={onExplainInChat}
                   className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                 >
-                  {loadingExplanations[currentQuestionIndex]
-                    ? "Loading..."
-                    : "Explain"}
+                  Explain in Chat
                 </button>
-              ) : null)}
+              )}
+                */}
 
             {!isAnswerSubmitted ? (
               <button
@@ -582,16 +575,6 @@ export function QuizInterface({
             )}
           </div>
         </div>
-
-        {isAnswerSubmitted && explanations[currentQuestionIndex] && (
-          <div className="px-6 pb-4">
-            <div className="explanation incorrect prose dark:prose-invert max-w-none">
-              <ReactMarkdown>
-                {explanations[currentQuestionIndex]}
-              </ReactMarkdown>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

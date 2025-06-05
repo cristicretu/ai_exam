@@ -27,7 +27,7 @@ Please explain why the user's answer was incorrect and why the correct answer is
       model: "gemini-2.5-flash-preview-05-20",
       contents: prompt,
     });
-    return response.text;
+    return response.text || "";
   } catch (error) {
     console.error("Error getting explanation:", error);
     return "Unable to generate explanation at this time.";
@@ -66,9 +66,11 @@ export async function sendChatMessage(
     let fullResponse = "";
 
     for await (const chunk of response) {
-      const chunkText = chunk.text;
-      fullResponse += chunkText;
-      onStream?.(chunkText);
+      const chunkText = chunk.text || "";
+      if (chunkText) {
+        fullResponse += chunkText;
+        onStream?.(chunkText);
+      }
     }
 
     return fullResponse;
@@ -98,7 +100,7 @@ export async function sendChatMessage(
         contents: conversationContext,
       });
 
-      const responseText = response.text;
+      const responseText = response.text || "";
       onStream?.(responseText);
       return responseText;
     } catch (fallbackError) {
