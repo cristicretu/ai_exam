@@ -620,55 +620,58 @@ function App() {
 
   return (
     <>
-      {/* Split View Layout */}
-      <div className={`${containerClass} flex h-screen`}>
-        {/* Left Side - Quiz Interface */}
-        <div className="flex-1 min-w-0">
-          <QuizInterface
-            containerClass=""
-            cardClass={cardClass}
-            currentQuestion={currentQuestion}
-            currentQuestionIndex={currentQuestionIndex}
-            totalQuestions={currentSession?.totalQuestions || questions.length}
-            selectedAnswers={selectedAnswers}
-            textAnswer={textAnswer}
-            orderingAnswers={orderingAnswers}
-            matchingAnswers={matchingAnswers}
-            isAnswerSubmitted={isAnswerSubmitted}
-            score={score}
-            direction={direction}
-            focusedAnswerIndex={focusedAnswerIndex}
-            isDark={isDark}
-            isViewMode={isViewMode}
-            explanations={explanations}
-            loadingExplanations={loadingExplanations}
-            showInfoExplanation={showInfoExplanation}
-            onPrevious={handlePrevious}
-            onToggleDarkMode={toggleDarkMode}
-            onAnswerSelect={handleAnswerSelect}
-            onTextAnswerChange={setTextAnswer}
-            onOrderingAnswerChange={handleOrderingAnswerChange}
-            onMatchingAnswerChange={handleMatchingAnswerChange}
-            onSubmit={handleSubmit}
-            onNext={handleNext}
-            onExplain={handleExplain}
-            onResumePractice={handleResumePractice}
-            onViewModeContinue={handleViewModeContinue}
-            onToggleInfoExplanation={() =>
-              setShowInfoExplanation(!showInfoExplanation)
-            }
-            isCorrectAnswer={isCorrectAnswer}
-          />
-        </div>
+      <div className={`${containerClass} p-8 `}>
+        <div
+          className={`${cardClass} rounded-[18px] overflow-hidden shadow-lg flex h-[85vh] `}
+        >
+          <div className="w-[45%] flex flex-col h-full">
+            <QuizInterface
+              containerClass=""
+              cardClass=""
+              currentQuestion={currentQuestion}
+              currentQuestionIndex={currentQuestionIndex}
+              totalQuestions={
+                currentSession?.totalQuestions || questions.length
+              }
+              selectedAnswers={selectedAnswers}
+              textAnswer={textAnswer}
+              orderingAnswers={orderingAnswers}
+              matchingAnswers={matchingAnswers}
+              isAnswerSubmitted={isAnswerSubmitted}
+              score={score}
+              direction={direction}
+              focusedAnswerIndex={focusedAnswerIndex}
+              isDark={isDark}
+              isViewMode={isViewMode}
+              explanations={explanations}
+              loadingExplanations={loadingExplanations}
+              showInfoExplanation={showInfoExplanation}
+              onPrevious={handlePrevious}
+              onToggleDarkMode={toggleDarkMode}
+              onAnswerSelect={handleAnswerSelect}
+              onTextAnswerChange={setTextAnswer}
+              onOrderingAnswerChange={handleOrderingAnswerChange}
+              onMatchingAnswerChange={handleMatchingAnswerChange}
+              onSubmit={handleSubmit}
+              onNext={handleNext}
+              onExplain={handleExplain}
+              onResumePractice={handleResumePractice}
+              onViewModeContinue={handleViewModeContinue}
+              onToggleInfoExplanation={() =>
+                setShowInfoExplanation(!showInfoExplanation)
+              }
+              isCorrectAnswer={isCorrectAnswer}
+            />
+          </div>
 
-        {/* Right Side - Chat Interface */}
-        <div className="w-96 h-full">
-          <ChatInterface
-            currentQuestion={currentQuestion}
-            currentQuestionIndex={currentQuestionIndex}
-            userAnswer={currentUserAnswer}
-            isCorrect={currentIsCorrect}
-          />
+          <div className="w-[55%] h-full">
+            <ChatInterface
+              currentQuestion={currentQuestion}
+              currentQuestionIndex={currentQuestionIndex}
+              userAnswer={currentUserAnswer}
+              isCorrect={currentIsCorrect}
+            />
+          </div>
         </div>
       </div>
 

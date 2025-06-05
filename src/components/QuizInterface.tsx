@@ -143,12 +143,10 @@ export function QuizInterface({
 
   return (
     <div
-      className={`${containerClass} h-full flex flex-col items-center justify-center p-4 bg-[var(--ios-background)] text-[var(--ios-text)]`}
+      className={`${containerClass} flex-1 min-h-0 h-full flex flex-col items-center justify-center p-4 text-[var(--ios-text)] `}
     >
-      <div
-        className={`w-full max-w-3xl ${cardClass} rounded-[18px] overflow-hidden shadow-lg`}
-      >
-        <div className="px-4 py-3 flex items-center justify-between border-b border-[var(--ios-border)]">
+      <div className={`w-full h-full `}>
+        <div className="py-2 flex items-center justify-between border-b border-[var(--ios-border)]">
           <button
             onClick={onPrevious}
             className={`flex items-center text-[var(--ios-blue)] transition-opacity ${
