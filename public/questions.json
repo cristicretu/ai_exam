@@ -41,12 +41,7 @@
   },
   {
     "question": "An ANN has a structure of 26:15:10:2 with a sigmoid activation function. How many weights will have the first neuron from the first hidden layer?",
-    "answers": [
-      "2",
-      "15",
-      "26",
-      "10"
-    ],
+    "answers": ["2", "15", "26", "10"],
     "correct": "c"
   },
   {
@@ -626,12 +621,7 @@
   },
   {
     "question": "You want to train an Artificial Neural Network for a complex classification problem. The information from the dataset is labeled in four classes. Each entry is composed from an array of five attributes and a label. What is a possible structure for this problem?",
-    "answers": [
-      "5:6:4",
-      "7:6:4",
-      "5:6:2",
-      "6:4"
-    ],
+    "answers": ["5:6:4", "7:6:4", "5:6:2", "6:4"],
     "correct": "a"
   },
   {
@@ -677,10 +667,7 @@
   },
   {
     "question": "In a feed-forward Artificial Neural Network there are connections between nodes from the same layer.",
-    "answers": [
-      "True",
-      "False"
-    ],
+    "answers": ["True", "False"],
     "correct": "b"
   },
   {
@@ -788,20 +775,12 @@
   },
   {
     "question": "The Defuzzification is the transformation each fuzzy region into a crisp value.",
-    "answers": [
-      "True",
-      "False"
-    ],
+    "answers": ["True", "False"],
     "correct": "a"
   },
   {
     "question": "Consider a complete Artificial Neural Network with the structure 4:6:2. How many weights will have the fourth artificial neuron from the hidden layer?",
-    "answers": [
-      "4",
-      "6",
-      "2",
-      "12"
-    ],
+    "answers": ["4", "6", "2", "12"],
     "correct": "a"
   },
   {
@@ -826,12 +805,7 @@
   },
   {
     "question": "Check the specific elements for the Particle Swarm Optimisation method!",
-    "answers": [
-      "Inertia",
-      "Memory",
-      "Velocity",
-      "Position"
-    ],
+    "answers": ["Inertia", "Memory", "Velocity", "Position"],
     "correct": "abcd"
   },
   {
@@ -846,10 +820,7 @@
   },
   {
     "question": "Is cooperation part of a Particle Swarm Optimisation algorithm?",
-    "answers": [
-      "True",
-      "False"
-    ],
+    "answers": ["True", "False"],
     "correct": "a"
   },
   {
@@ -923,6 +894,70 @@
       "Establish and backward propagate the error"
     ],
     "correct": "bcd"
+  },
+  {
+    "question": "An ANN has a structure of 226:15:10 with a sigmoid activation function. How many weights will the first neuron from the first hidden layer have?",
+    "answers": ["2", "226", "10", "15"],
+    "correct": "b"
+  },
+  {
+    "question": "The indirect experience when choosing the training database is:",
+    "answers": [
+      "In pairs (in/out)",
+      "Useful feedback for the objective function",
+      "Based on the independent data with annotated content",
+      "None of the above"
+    ],
+    "correct": "c"
+  },
+  {
+    "question": "Choose the correct compatibility between the error function and the activation function from the output layer:",
+    "answers": [
+      "Cross-entropy error with softmax",
+      "Binary cross entropy with logistic error with the sigmoid activation function",
+      "Mean square error with the linear function",
+      "None of the above"
+    ],
+    "correct": "a"
+  },
+  {
+    "question": "How does ConvNet compute an image?",
+    "answers": [
+      "In such a network, the filters' results are never combined",
+      "There is automation in detecting the weights for the kernel",
+      "There are usually 3 stages: several convolutions, a detector stage and a pooling stage",
+      "None of the above"
+    ],
+    "correct": "b"
+  },
+  {
+    "question": "What are the properties of the training and testing data?",
+    "answers": [
+      "They have to respect the same distribution law",
+      "The test data should be based on real experiences and the training should be based on theoretical experiences",
+      "If possible, the training and the test data should be disjunct sets",
+      "None of the above"
+    ],
+    "correct": "a"
+  },
+  {
+    "question": "Select the correct combination(s):",
+    "answers": [
+      "Output type: Continuous, Output Distribution: Gaussian, Output Layer: Linear, Cost Function: MSE",
+      "Output type: Discrete, Output Distribution: Multinoulli, Output Layer: Softmax, Cost Function: Cross Entropy",
+      "Output type: Binary, Output Distribution: Bernoulli, Output Layer: Sigmoid, Cost Function: Binary Cross Entropy",
+      "None of the above"
+    ],
+    "correct": "a"
+  },
+  {
+    "question": "What is the fitness function for the following problem? There is a set of M cards printed with integer numbers from -10 to 10. Select two subsets (that have no common elements and do not form necessary a partition) using a GA, in such a way that they have the same sum of elements.",
+    "answers": [
+      "The absolute value of the sum of the selected elements from the first set/the number of elements from the second set",
+      "The difference in absolute value between the sum of the subset elements and the divisors",
+      "The difference in absolute value between the sums of elements from each subset",
+      "The number of elements"
+    ],
+    "correct": "c"
   }
 ]
-
