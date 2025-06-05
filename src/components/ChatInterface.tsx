@@ -24,6 +24,7 @@ import {
   Square,
   Trash2,
   FolderX,
+  MessageSquare,
 } from "lucide-react";
 import { sendChatMessage, getExplanation } from "../utils/ai";
 
@@ -67,6 +68,12 @@ export const ChatInterface = forwardRef<ChatInterfaceRef, ChatInterfaceProps>(
     const [streamingMessageId, setStreamingMessageId] = useState<string | null>(
       null
     );
+    const [generatedSuggestions, setGeneratedSuggestions] = useState<string[]>(
+      []
+    );
+    const [isGeneratingSuggestions, setIsGeneratingSuggestions] =
+      useState(false);
+    const [showSuggestions, setShowSuggestions] = useState(true);
 
     // Generate a unique ID for the current question
     const getQuestionId = (question?: Question): string => {
@@ -298,6 +305,64 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       }
     };
 
+    // Function to generate contextual suggestions for the current question
+    const generateSuggestions = async (
+      question: Question
+    ): Promise<string[]> => {
+      try {
+        setIsGeneratingSuggestions(true);
+
+        const prompt = `You are a helpful quiz tutor. Generate exactly 2 brief, helpful questions/prompts that a student might ask about this quiz question. Make them practical and educational.
+
+QUIZ QUESTION: "${question.question}"
+
+${
+  question.answers && question.answers.length > 0
+    ? `AVAILABLE OPTIONS:\n${question.answers
+        .map((answer, index) => `${String.fromCharCode(97 + index)}) ${answer}`)
+        .join("\n")}`
+    : ""
+}
+
+Please generate exactly 2 short prompts (each under 10 words) that would help a student understand or approach this question. Format your response as a simple list with each prompt on a new line, no numbers or bullets:
+
+Example format:
+Can you give me a hint about this topic?
+What concept should I focus on?
+
+Your 2 prompts:`;
+
+        let generatedText = "";
+        await sendChatMessage(prompt, [], (chunk: string) => {
+          generatedText += chunk;
+        });
+
+        // Parse the generated suggestions
+        const suggestions = generatedText
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(
+            (line) => line && !line.match(/^(your|example|format|prompts?):?$/i)
+          )
+          .slice(0, 2); // Take only first 2
+
+        return suggestions.length >= 2
+          ? suggestions
+          : [
+              "Can you give me a hint about this?",
+              "Help me understand the key concept",
+            ];
+      } catch (error) {
+        console.error("Failed to generate suggestions:", error);
+        return [
+          "Can you give me a hint about this?",
+          "Help me understand the key concept",
+        ];
+      } finally {
+        setIsGeneratingSuggestions(false);
+      }
+    };
+
     // Function to send a message programmatically (e.g., from explain button)
     const sendExternalMessage = async (message: string) => {
       setInputValue(message);
@@ -426,7 +491,33 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       } else {
         messageIdRef.current = 0;
       }
-    }, [currentQuestionId]);
+
+      // Generate suggestions and auto-populate first one for new questions
+      const initializeChat = async () => {
+        if (currentQuestion && savedMessages.length === 0) {
+          // Generate suggestions in the background
+          generateSuggestions(currentQuestion).then((suggestions) => {
+            setGeneratedSuggestions(suggestions);
+
+            // Auto-populate and send the first AI-generated suggestion
+            if (suggestions.length > 0) {
+              setTimeout(() => {
+                sendExternalMessage(suggestions[0]);
+              }, 300); // Small delay to ensure UI updates smoothly
+            }
+          });
+        } else if (currentQuestion) {
+          // For existing chats, still generate suggestions but don't auto-send
+          generateSuggestions(currentQuestion).then((suggestions) => {
+            setGeneratedSuggestions(suggestions);
+          });
+        } else {
+          setGeneratedSuggestions([]);
+        }
+      };
+
+      initializeChat();
+    }, [currentQuestionId, currentQuestion]);
 
     // Expose the sendExternalMessage function to parent component via ref
     useImperativeHandle(ref, () => ({
@@ -509,15 +600,17 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       );
     }
 
+    const defaultQuestionSuggestions = [
+      "Give me a hint",
+      "Help me understand this concept",
+      "What should I think about?",
+      "Guide me through this",
+      "Why is my answer wrong?",
+      "What is the correct answer?",
+    ];
+
     const suggestions = currentQuestion
-      ? [
-          "Give me a hint",
-          "Help me understand this concept",
-          "What should I think about?",
-          "Guide me through this",
-          "Why is my answer wrong?",
-          "What is the correct answer?",
-        ]
+      ? [...generatedSuggestions, ...defaultQuestionSuggestions]
       : [
           "How can you help me learn?",
           "What teaching approach do you use?",
@@ -597,12 +690,12 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
         </div>
 
         {/* Prompt Suggestions */}
-        {!isLoading && (
+        {!isLoading && showSuggestions && (
           <div className="px-4 pb-2">
             <div className="flex flex-wrap gap-2">
               {suggestions.map((suggestion, index) => (
                 <PromptSuggestion
-                  key={index}
+                  key={`suggestion-${index}`}
                   onClick={() => setInputValue(suggestion)}
                 >
                   {suggestion}
@@ -644,6 +737,25 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                     onClick={handleClearAllChats}
                   >
                     <FolderX className="size-4" />
+                  </Button>
+                </PromptInputAction>
+
+                <PromptInputAction
+                  tooltip={
+                    showSuggestions ? "Hide suggestions" : "Show suggestions"
+                  }
+                >
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-8 w-8 rounded-full"
+                    onClick={() => setShowSuggestions(!showSuggestions)}
+                  >
+                    <MessageSquare
+                      className={`size-4 ${
+                        showSuggestions ? "text-blue-500" : ""
+                      }`}
+                    />
                   </Button>
                 </PromptInputAction>
               </div>
