@@ -107,8 +107,17 @@ function App() {
   }, []);
 
   useEffect(() => {
-    // Check system preference
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    // Check for saved theme preference, fallback to system preference
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      const isDarkMode = savedTheme === "dark";
+      setIsDark(isDarkMode);
+      if (isDarkMode) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       setIsDark(true);
       document.documentElement.classList.add("dark");
     }
@@ -358,8 +367,12 @@ function App() {
   };
 
   const toggleDarkMode = () => {
-    setIsDark(!isDark);
+    const newIsDark = !isDark;
+    setIsDark(newIsDark);
     document.documentElement.classList.toggle("dark");
+
+    // Save theme preference to localStorage
+    localStorage.setItem("theme", newIsDark ? "dark" : "light");
   };
 
   // Use keyboard shortcuts hook
@@ -620,9 +633,9 @@ function App() {
 
   return (
     <>
-      <div className={`${containerClass} p-8 `}>
+      <div className={`${containerClass} p-8`}>
         <div
-          className={`${cardClass} rounded-[18px] overflow-hidden shadow-lg flex h-[85vh] `}
+          className={`${cardClass} rounded-[18px] overflow-hidden shadow-lg flex h-[85vh] max-w-7xl mx-auto `}
         >
           <div className="w-[45%] flex flex-col h-full">
             <QuizInterface
