@@ -497,70 +497,70 @@ export function QuizInterface({
             </div>
           )}
           <div className="flex gap-2">
-            {isViewMode && (
+            {/* Always show main action buttons (submit/next/explain) regardless of view mode */}
+            {isAnswerSubmitted &&
+              !isCorrectAnswer(
+                questionType === "multiple-choice"
+                  ? selectedAnswers
+                  : questionType === "text"
+                  ? textAnswer
+                  : questionType === "ordering"
+                  ? orderingAnswers
+                  : matchingAnswers,
+                currentQuestion
+              ) &&
+              (!explanations[currentQuestionIndex] ? (
+                <button
+                  onClick={() => onExplain(currentQuestionIndex)}
+                  disabled={loadingExplanations[currentQuestionIndex]}
+                  className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
+                >
+                  {loadingExplanations[currentQuestionIndex]
+                    ? "Loading..."
+                    : "Explain"}
+                </button>
+              ) : null)}
+
+            {!isAnswerSubmitted ? (
               <button
-                onClick={onResumePractice}
-                className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
+                onClick={onSubmit}
+                disabled={
+                  questionType === "multiple-choice"
+                    ? selectedAnswers.length === 0
+                    : questionType === "text"
+                    ? !textAnswer.trim()
+                    : questionType === "ordering"
+                    ? Object.keys(orderingAnswers).length !==
+                      currentQuestion.answers.length
+                    : questionType === "matching"
+                    ? Object.keys(matchingAnswers).length !== leftItems.length
+                    : true
+                }
+                className={`px-7 py-2.5 rounded-[14px] text-[17px] transition-all
+                  ${
+                    (questionType === "multiple-choice" &&
+                      selectedAnswers.length === 0) ||
+                    (questionType === "text" && !textAnswer.trim()) ||
+                    (questionType === "ordering" &&
+                      Object.keys(orderingAnswers).length !==
+                        currentQuestion.answers.length) ||
+                    (questionType === "matching" &&
+                      Object.keys(matchingAnswers).length !== leftItems.length)
+                      ? "bg-[var(--ios-background)] text-[var(--ios-text-secondary)]"
+                      : "bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
+                  }`}
               >
-                Resume Practice
+                Submit
               </button>
-            )}
-            {!isViewMode && (
+            ) : (
               <>
-                {isAnswerSubmitted &&
-                  !isCorrectAnswer(
-                    questionType === "multiple-choice"
-                      ? selectedAnswers
-                      : questionType === "text"
-                      ? textAnswer
-                      : questionType === "ordering"
-                      ? orderingAnswers
-                      : matchingAnswers,
-                    currentQuestion
-                  ) &&
-                  (!explanations[currentQuestionIndex] ? (
-                    <button
-                      onClick={() => onExplain(currentQuestionIndex)}
-                      disabled={loadingExplanations[currentQuestionIndex]}
-                      className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                    >
-                      {loadingExplanations[currentQuestionIndex]
-                        ? "Loading..."
-                        : "Explain"}
-                    </button>
-                  ) : null)}
-                {!isAnswerSubmitted ? (
+                {/* Show different buttons based on view mode after submission */}
+                {isViewMode ? (
                   <button
-                    onClick={onSubmit}
-                    disabled={
-                      questionType === "multiple-choice"
-                        ? selectedAnswers.length === 0
-                        : questionType === "text"
-                        ? !textAnswer.trim()
-                        : questionType === "ordering"
-                        ? Object.keys(orderingAnswers).length !==
-                          currentQuestion.answers.length
-                        : questionType === "matching"
-                        ? Object.keys(matchingAnswers).length !==
-                          leftItems.length
-                        : true
-                    }
-                    className={`px-7 py-2.5 rounded-[14px] text-[17px] transition-all
-                      ${
-                        (questionType === "multiple-choice" &&
-                          selectedAnswers.length === 0) ||
-                        (questionType === "text" && !textAnswer.trim()) ||
-                        (questionType === "ordering" &&
-                          Object.keys(orderingAnswers).length !==
-                            currentQuestion.answers.length) ||
-                        (questionType === "matching" &&
-                          Object.keys(matchingAnswers).length !==
-                            leftItems.length)
-                          ? "bg-[var(--ios-background)] text-[var(--ios-text-secondary)]"
-                          : "bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
-                      }`}
+                    onClick={onResumePractice}
+                    className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                   >
-                    Submit
+                    Resume Practice
                   </button>
                 ) : (
                   <button
@@ -568,6 +568,16 @@ export function QuizInterface({
                     className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-blue-light)] text-[var(--ios-blue)]"
                   >
                     Next Question
+                  </button>
+                )}
+
+                {/* In view mode, also show Continue button after submission */}
+                {isViewMode && (
+                  <button
+                    onClick={onNext}
+                    className="px-7 py-2.5 rounded-[14px] text-[17px] bg-[var(--ios-green-light)] text-[var(--ios-green)]"
+                  >
+                    Continue
                   </button>
                 )}
               </>
