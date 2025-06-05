@@ -600,6 +600,10 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       );
     }
 
+    const sendMessageFromPrompt = (prompt: string) => {
+      sendExternalMessage(prompt);
+    };
+
     const defaultQuestionSuggestions = [
       "Give me a hint",
       "Help me understand this concept",
@@ -696,7 +700,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
               {suggestions.map((suggestion, index) => (
                 <PromptSuggestion
                   key={`suggestion-${index}`}
-                  onClick={() => setInputValue(suggestion)}
+                  onClick={() => sendMessageFromPrompt(suggestion)}
                 >
                   {suggestion}
                 </PromptSuggestion>
