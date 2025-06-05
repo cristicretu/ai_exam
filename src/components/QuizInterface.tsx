@@ -143,7 +143,7 @@ export function QuizInterface({
 
   return (
     <div
-      className={`${containerClass} flex flex-col items-center justify-center p-4`}
+      className={`${containerClass} h-full flex flex-col items-center justify-center p-4 bg-[var(--ios-background)] text-[var(--ios-text)]`}
     >
       <div
         className={`w-full max-w-3xl ${cardClass} rounded-[18px] overflow-hidden shadow-lg`}

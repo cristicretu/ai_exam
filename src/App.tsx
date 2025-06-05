@@ -13,6 +13,7 @@ import { ReviewScreen } from "./components/ReviewScreen";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { HelpDialog } from "./components/HelpDialog";
 import { ControlPanel } from "./components/ControlPanel";
+import { ChatInterface } from "./components/ChatInterface";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { questionCache } from "./utils/questionCache";
 import questionsData from "../public/questions.json";
@@ -597,43 +598,79 @@ function App() {
     );
   }
 
+  // Determine if current answer is correct
+  const getUserAnswer = () => {
+    if (typeof currentQuestion.correct === "object") {
+      if (Object.keys(orderingAnswers).length > 0) {
+        return orderingAnswers;
+      } else {
+        return matchingAnswers;
+      }
+    } else if (currentQuestion.answers.length === 0) {
+      return textAnswer;
+    } else {
+      return selectedAnswers;
+    }
+  };
+
+  const currentUserAnswer = getUserAnswer();
+  const currentIsCorrect = isAnswerSubmitted
+    ? isCorrectAnswer(currentUserAnswer, currentQuestion)
+    : undefined;
+
   return (
     <>
-      <QuizInterface
-        containerClass={containerClass}
-        cardClass={cardClass}
-        currentQuestion={currentQuestion}
-        currentQuestionIndex={currentQuestionIndex}
-        totalQuestions={currentSession?.totalQuestions || questions.length}
-        selectedAnswers={selectedAnswers}
-        textAnswer={textAnswer}
-        orderingAnswers={orderingAnswers}
-        matchingAnswers={matchingAnswers}
-        isAnswerSubmitted={isAnswerSubmitted}
-        score={score}
-        direction={direction}
-        focusedAnswerIndex={focusedAnswerIndex}
-        isDark={isDark}
-        isViewMode={isViewMode}
-        explanations={explanations}
-        loadingExplanations={loadingExplanations}
-        showInfoExplanation={showInfoExplanation}
-        onPrevious={handlePrevious}
-        onToggleDarkMode={toggleDarkMode}
-        onAnswerSelect={handleAnswerSelect}
-        onTextAnswerChange={setTextAnswer}
-        onOrderingAnswerChange={handleOrderingAnswerChange}
-        onMatchingAnswerChange={handleMatchingAnswerChange}
-        onSubmit={handleSubmit}
-        onNext={handleNext}
-        onExplain={handleExplain}
-        onResumePractice={handleResumePractice}
-        onViewModeContinue={handleViewModeContinue}
-        onToggleInfoExplanation={() =>
-          setShowInfoExplanation(!showInfoExplanation)
-        }
-        isCorrectAnswer={isCorrectAnswer}
-      />
+      {/* Split View Layout */}
+      <div className={`${containerClass} flex h-screen`}>
+        {/* Left Side - Quiz Interface */}
+        <div className="flex-1 min-w-0">
+          <QuizInterface
+            containerClass=""
+            cardClass={cardClass}
+            currentQuestion={currentQuestion}
+            currentQuestionIndex={currentQuestionIndex}
+            totalQuestions={currentSession?.totalQuestions || questions.length}
+            selectedAnswers={selectedAnswers}
+            textAnswer={textAnswer}
+            orderingAnswers={orderingAnswers}
+            matchingAnswers={matchingAnswers}
+            isAnswerSubmitted={isAnswerSubmitted}
+            score={score}
+            direction={direction}
+            focusedAnswerIndex={focusedAnswerIndex}
+            isDark={isDark}
+            isViewMode={isViewMode}
+            explanations={explanations}
+            loadingExplanations={loadingExplanations}
+            showInfoExplanation={showInfoExplanation}
+            onPrevious={handlePrevious}
+            onToggleDarkMode={toggleDarkMode}
+            onAnswerSelect={handleAnswerSelect}
+            onTextAnswerChange={setTextAnswer}
+            onOrderingAnswerChange={handleOrderingAnswerChange}
+            onMatchingAnswerChange={handleMatchingAnswerChange}
+            onSubmit={handleSubmit}
+            onNext={handleNext}
+            onExplain={handleExplain}
+            onResumePractice={handleResumePractice}
+            onViewModeContinue={handleViewModeContinue}
+            onToggleInfoExplanation={() =>
+              setShowInfoExplanation(!showInfoExplanation)
+            }
+            isCorrectAnswer={isCorrectAnswer}
+          />
+        </div>
+
+        {/* Right Side - Chat Interface */}
+        <div className="w-96 h-full">
+          <ChatInterface
+            currentQuestion={currentQuestion}
+            currentQuestionIndex={currentQuestionIndex}
+            userAnswer={currentUserAnswer}
+            isCorrect={currentIsCorrect}
+          />
+        </div>
+      </div>
 
       <ControlPanel
         onSettingsClick={() => setIsSettingsOpen(true)}
