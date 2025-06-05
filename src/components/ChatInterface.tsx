@@ -368,6 +368,7 @@ Your 2 prompts:`;
       setInputValue(message);
       addMessage("user", message);
       setIsLoading(true);
+      setInputValue("");
 
       try {
         // Create an initial empty assistant message for streaming
@@ -468,7 +469,6 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
       } finally {
         setIsLoading(false);
         streamingMessageRef.current = "";
-        setInputValue(""); // Clear the input after sending
       }
     };
 
@@ -492,22 +492,10 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
         messageIdRef.current = 0;
       }
 
-      // Generate suggestions and auto-populate first one for new questions
+      // Generate suggestions for new questions
       const initializeChat = async () => {
-        if (currentQuestion && savedMessages.length === 0) {
-          // Generate suggestions in the background
-          generateSuggestions(currentQuestion).then((suggestions) => {
-            setGeneratedSuggestions(suggestions);
-
-            // Auto-populate and send the first AI-generated suggestion
-            if (suggestions.length > 0) {
-              setTimeout(() => {
-                sendExternalMessage(suggestions[0]);
-              }, 300); // Small delay to ensure UI updates smoothly
-            }
-          });
-        } else if (currentQuestion) {
-          // For existing chats, still generate suggestions but don't auto-send
+        if (currentQuestion) {
+          // Generate suggestions in the background (but don't auto-send)
           generateSuggestions(currentQuestion).then((suggestions) => {
             setGeneratedSuggestions(suggestions);
           });
@@ -732,7 +720,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                     <Trash2 className="size-4" />
                   </Button>
                 </PromptInputAction>
-
+                {/* 
                 <PromptInputAction tooltip="Clear all question chats">
                   <Button
                     variant="outline"
@@ -742,7 +730,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                   >
                     <FolderX className="size-4" />
                   </Button>
-                </PromptInputAction>
+                </PromptInputAction> */}
 
                 <PromptInputAction
                   tooltip={
