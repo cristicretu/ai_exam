@@ -7,6 +7,8 @@
     --ios-green-light: rgba(52, 199, 89, 0.15);
     --ios-red: #ff3b30;
     --ios-red-light: rgba(255, 59, 48, 0.15);
+    --ios-orange: #ff9500;
+    --ios-orange-light: rgba(255, 149, 0, 0.15);
     --ios-gray: #8e8e93;
   }
 
@@ -30,6 +32,8 @@
     --ios-green-light: rgba(48, 209, 88, 0.15);
     --ios-red: #ff453a;
     --ios-red-light: rgba(255, 69, 58, 0.15);
+    --ios-orange: #ff9f0a;
+    --ios-orange-light: rgba(255, 159, 10, 0.15);
   }
 }
 

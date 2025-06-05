@@ -14,9 +14,11 @@ import { SettingsDialog } from "./components/SettingsDialog";
 import { HelpDialog } from "./components/HelpDialog";
 import { ControlPanel } from "./components/ControlPanel";
 import { ChatInterface } from "./components/ChatInterface";
+import { Toast } from "./components/Toast";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { questionCache } from "./utils/questionCache";
-import questionsData from "../public/questions.json";
+import questionsDataEn from "../public/questions.json";
+import questionsDataRo from "../public/questions_romana.json";
 
 interface Question {
   question: string;
@@ -68,12 +70,21 @@ function App() {
     number | null
   >(null);
   const [showInfoExplanation, setShowInfoExplanation] = useState(false);
+  const [reloadSuccess, setReloadSuccess] = useState(false);
+  const [questionCourse, setQuestionCourse] = useState<"ai" | "romana">(
+    "romana"
+  );
 
   // Styling constants
   const containerClass =
     "min-h-screen bg-[var(--ios-background)] text-[var(--ios-text)]";
   const cardClass =
     "bg-[var(--ios-card-background)] border border-[var(--ios-border)]";
+
+  // Helper function to get current question data
+  const getCurrentQuestionData = () => {
+    return questionCourse === "ai" ? questionsDataEn : questionsDataRo;
+  };
 
   useEffect(() => {
     const loadQuestions = async () => {
@@ -87,11 +98,20 @@ function App() {
         }
 
         // If not in cache, use the imported data
-        console.log("Using imported questions:", questionsData.length);
-        setQuestions(questionsData as Question[]);
+        console.log(
+          "Using imported questions:",
+          getCurrentQuestionData().length
+        );
+        setQuestions(getCurrentQuestionData() as Question[]);
+        console.log(
+          "Questions loaded, new count:",
+          getCurrentQuestionData().length
+        );
 
         // Cache the questions for future use
-        await questionCache.cacheQuestions(questionsData as Question[]);
+        await questionCache.cacheQuestions(
+          getCurrentQuestionData() as Question[]
+        );
       } catch (error: unknown) {
         console.error("Error loading questions:", error);
         if (error instanceof Error) {
@@ -104,7 +124,7 @@ function App() {
     };
 
     loadQuestions();
-  }, []);
+  }, [questionCourse]);
 
   useEffect(() => {
     // Check for saved theme preference, fallback to system preference
@@ -471,6 +491,77 @@ function App() {
     }
   };
 
+  const reloadQuestions = async () => {
+    try {
+      console.log("Reloading questions from file...");
+
+      // Clear the question cache
+      await questionCache.clearCache();
+
+      // Load questions directly from the imported data
+      console.log("Loading fresh questions:", getCurrentQuestionData().length);
+      setQuestions(getCurrentQuestionData() as Question[]);
+
+      // Cache the questions for future use
+      await questionCache.cacheQuestions(
+        getCurrentQuestionData() as Question[]
+      );
+
+      console.log("Questions reloaded successfully");
+      setReloadSuccess(true);
+    } catch (error: unknown) {
+      console.error("Error reloading questions:", error);
+      if (error instanceof Error) {
+        console.error("Error details:", {
+          message: error.message,
+          stack: error.stack,
+        });
+      }
+    }
+  };
+
+  const switchCourse = async (newCourse: "ai" | "romana") => {
+    try {
+      console.log("Switching course to:", newCourse);
+      console.log("Current question count:", questions.length);
+
+      // Clear the question cache
+      await questionCache.clearCache();
+
+      // Reset current session and game state
+      setCurrentSession(null);
+      setCurrentQuestionIndex(0);
+      setScore(0);
+      setAnsweredQuestions(new Set());
+      setWrongAnswers([]);
+      setShowReview(false);
+      setGameOver(false);
+      setSelectedAnswers([]);
+      setTextAnswer("");
+      setOrderingAnswers({});
+      setMatchingAnswers({});
+      setIsAnswerSubmitted(false);
+
+      // Update the course
+      setQuestionCourse(newCourse);
+
+      console.log("Course switched successfully to:", newCourse);
+      console.log(
+        "New dataset will have questions:",
+        newCourse === "ai" ? questionsDataEn.length : questionsDataRo.length
+      );
+      setReloadSuccess(true);
+    } catch (error: unknown) {
+      console.error("Error switching course:", error);
+      if (error instanceof Error) {
+        console.error("Error details:", {
+          message: error.message,
+          stack: error.stack,
+        });
+      }
+    }
+  };
+
   const handleExplain = async (questionIndex: number) => {
     if (loadingExplanations[questionIndex]) return;
 
@@ -703,6 +794,9 @@ function App() {
         onCreateNewSession={createNewSession}
         onResumeSession={resumeSession}
         onDeleteSession={deleteSession}
+        onReloadQuestions={reloadQuestions}
+        questionCourse={questionCourse}
+        onSwitchCourse={switchCourse}
       />
 
       <HelpDialog isOpen={isHelpOpen} onOpenChange={setIsHelpOpen} />
@@ -712,6 +806,13 @@ function App() {
         onQuestionSelect={handleQuestionSelect}
         isOpen={isCommandPaletteOpen}
         onOpenChange={setIsCommandPaletteOpen}
+      />
+
+      <Toast
+        show={reloadSuccess}
+        message="Questions reloaded successfully!"
+        type="success"
+        onHide={() => setReloadSuccess(false)}
       />
     </>
   );

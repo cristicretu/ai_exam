@@ -11,6 +11,9 @@ interface SettingsDialogProps {
   onCreateNewSession: (questionCount: number, isTest: boolean) => void;
   onResumeSession: (session: Session) => void;
   onDeleteSession: (sessionId: string) => void;
+  onReloadQuestions: () => Promise<void>;
+  questionCourse: "ai" | "romana";
+  onSwitchCourse: (course: "ai" | "romana") => Promise<void>;
 }
 
 export function SettingsDialog({
@@ -23,6 +26,9 @@ export function SettingsDialog({
   onCreateNewSession,
   onResumeSession,
   onDeleteSession,
+  onReloadQuestions,
+  questionCourse,
+  onSwitchCourse,
 }: SettingsDialogProps) {
   return (
     <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
@@ -32,6 +38,41 @@ export function SettingsDialog({
           <Dialog.Title className="text-[22px] mb-4">Settings</Dialog.Title>
 
           <div className="space-y-4">
+            <div>
+              <label className="text-[15px] text-[var(--ios-text-secondary)]">
+                Question Course
+              </label>
+              <div className="flex gap-2 mt-2">
+                <button
+                  onClick={() => onSwitchCourse("ai")}
+                  className={`flex-1 py-2 px-4 rounded-[10px] text-[14px] transition-colors ${
+                    questionCourse === "ai"
+                      ? "bg-[var(--ios-blue)] text-white"
+                      : "bg-[var(--ios-background)] border border-[var(--ios-border)] text-[var(--ios-text)]"
+                  }`}
+                >
+                  AI English Course
+                </button>
+                <button
+                  onClick={() => onSwitchCourse("romana")}
+                  className={`flex-1 py-2 px-4 rounded-[10px] text-[14px] transition-colors ${
+                    questionCourse === "romana"
+                      ? "bg-[var(--ios-blue)] text-white"
+                      : "bg-[var(--ios-background)] border border-[var(--ios-border)] text-[var(--ios-text)]"
+                  }`}
+                >
+                  AI Romanian Course
+                </button>
+              </div>
+              <p className="text-[12px] text-[var(--ios-text-secondary)] mt-2">
+                Current:{" "}
+                {questionCourse === "ai"
+                  ? "AI English Course"
+                  : "AI Romanian Course"}{" "}
+                ({questionsLength} questions)
+              </p>
+            </div>
+
             <div>
               <label className="text-[15px] text-[var(--ios-text-secondary)]">
                 Test Question Count
@@ -72,6 +113,35 @@ export function SettingsDialog({
               >
                 Practice All
               </button>
+            </div>
+
+            <div className="border-t border-[var(--ios-border)] pt-4">
+              <button
+                onClick={async () => {
+                  await onReloadQuestions();
+                }}
+                className="w-full py-2 rounded-[14px] bg-[var(--ios-orange-light)] text-[var(--ios-orange)] flex items-center justify-center gap-2"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                  <path d="M3 21v-5h5" />
+                </svg>
+                Reload Questions
+              </button>
+              <p className="text-[12px] text-[var(--ios-text-secondary)] mt-2 text-center">
+                Clear cache and reload questions from file
+              </p>
             </div>
           </div>
 
