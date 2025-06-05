@@ -75,7 +75,7 @@ export function SettingsDialog({
 
             <div>
               <label className="text-[15px] text-[var(--ios-text-secondary)]">
-                Test Question Count
+                Test Question Count (randomly chosen)
               </label>
               <input
                 type="number"
