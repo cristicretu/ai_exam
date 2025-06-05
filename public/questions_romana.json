@@ -1,0 +1,650 @@
+[
+  {
+      "question": "What is the purpose of Greedy algorithms?",
+      "answers": [
+          "Identifying the best solution",
+          "Finding a possible optimal solution in a short time"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "What is the minimum number of edges needed to traverse the shortest path between two nodes in a complete undirected graph with n nodes, where each edge has a certain distance weight?",
+      "answers": [
+          "1",
+          "2",
+          "n-1"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Do Greedy search algorithms provide a deterministic solution?",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "What does the Greedy technique perform in a tree-like search space traversal?",
+      "answers": [
+          "Exhaustive search",
+          "Depth-first search",
+          "Breadth-first search"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "If the shortest path from node S to node D in an undirected graph has been correctly identified, and the value of each edge in this path is increased by 1, will it still be the shortest path?",
+      "answers": [
+          "Depends",
+          "Definitely not",
+          "Definitely yes"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "What do Greedy algorithms do?",
+      "answers": [
+          "Can identify a solution to the problem",
+          "Always identify a solution to the problem",
+          "Cannot find solutions to problems"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which two requirements from the list below should be met by a problem to be solved using an evolutionary algorithm?",
+      "answers": [
+          "The problem must be decomposable into subproblems",
+          "The problem must have a large search space",
+          "The problem must be solvable by a deterministic algorithm",
+          "The problem must have a fitness function"
+      ],
+      "correct": "bd"
+  },
+  {
+      "question": "A possible stopping criterion for an evolutionary algorithm is:",
+      "answers": [
+          "The optimal solution has been identified",
+          "No result has been found"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Evolutionary algorithms are used when:",
+      "answers": [
+          "The search space is small",
+          "The search space is large",
+          "The problem is simple"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "By choosing the best option at each step, the Greedy algorithm:",
+      "answers": [
+          "Builds a solution",
+          "Builds a problem",
+          "Builds an algorithm"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "What are the variation operators in evolutionary algorithms?",
+      "answers": [
+          "Mutation operators",
+          "Recombination operators",
+          "Crossover operators"
+      ],
+      "correct": "abc"
+  },
+  {
+      "question": "A possible stopping criterion for an evolutionary algorithm is:",
+      "answers": [
+          "No more improvements",
+          "No result has been found"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which of the following operators represent variation operators?",
+      "answers": [
+          "Mutation operators",
+          "Recombination operators",
+          "Crossover operators"
+      ],
+      "correct": "abc"
+  },
+  {
+      "question": "In evolutionary algorithms, variation operators:",
+      "answers": [
+          "Are selection operators using roulette",
+          "Operate at the population level",
+          "Operate at the individual level",
+          "Can be crossover or mutation"
+      ],
+      "correct": "cd"
+  },
+  {
+      "question": "Which of the following conditions can be used as a stopping criterion in a generational evolutionary algorithm?",
+      "answers": [
+          "Reaching the maximum number of individuals in the population",
+          "Identifying the optimal solution",
+          "Complete exploration of the search space"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Which of the following are selection methods used in evolutionary algorithms?",
+      "answers": [
+          "Roulette-based selection",
+          "Cutting point-based selection"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 100 potential solutions. During evolution, selection is done based on roulette, crossover with a single cut (which generates a single descendant) and mutation by inversion. Specify how many evaluations of the fitness function have been performed after the first 10 generations.",
+      "answers": [
+          "1000",
+          "100",
+          "10000"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In evolutionary algorithms, the variation operator:",
+      "answers": [
+          "Can introduce infeasible individuals",
+          "Is applied to descendants produced by the recombination operation",
+          "Has a low probability",
+          "Is applied immediately before each selection stage of the next generation",
+          "Always produces feasible individuals"
+      ],
+      "correct": "ac"
+  },
+  {
+      "question": "The crossover operator is mandatory in evolutionary algorithms.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In evolutionary programming, the process is guided by the relative quality of individuals, as they are evaluated through comparison.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "By just looking at the initial population of a genetic algorithm, can we say whether it will be able to evolve the optimal solution?",
+      "answers": [
+          "No, because the evolution of this type of algorithm is not deterministic",
+          "Yes, a genetic algorithm will always evolve the optimal solution"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which of the following techniques is a selection method used in evolutionary algorithms?",
+      "answers": [
+          "By cutting points",
+          "By tournament",
+          "Hard selection"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 100 potential solutions. During evolution, selection is done based on roulette, crossover with a single cut (which generates a single descendant) and mutation by inversion. Specify how many evaluations of the fitness function have been performed after the first 10 generations.",
+      "answers": [
+          "1000",
+          "100",
+          "10000"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In evolutionary algorithms, the mutation operator:",
+      "answers": [
+          "Only deals with chromosomes represented similarly to a real case",
+          "Can help increase the precision of a local minimum/maximum",
+          "Changes the value of a gene by adding a positive or negative value",
+          "Changes the value of a gene with a random value from the value space"
+      ],
+      "correct": "bd"
+  },
+  {
+      "question": "In evolutionary algorithms, the recombination operator:",
+      "answers": [
+          "Is also called a crossover operator",
+          "Combines elements from multiple potential solutions",
+          "Is also called a mutation",
+          "Is known as representation"
+      ],
+      "correct": "ab"
+  },
+  {
+      "question": "Given two chromosomes c1 = (0, 1, 1, 0, 1, 0, 1, 1) and c2 = (0, 0, 1, 1, 0, 1, 1, 1), if a crossover with one cut point after the 3rd element is performed, which of the following chromosomes could be a resulting child?",
+      "answers": [
+          "(0, 1, 1, 1, 0, 1, 1, 1)",
+          "(0, 1, 1, 0, 0, 1, 1, 1)",
+          "None of the mentioned in the other answers"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In evolutionary algorithms, the mutation operator:",
+      "answers": [
+          "Can introduce infeasible individuals",
+          "Is applied to descendants produced by the recombination operation",
+          "Has a low probability",
+          "Is applied immediately before each selection stage of the next generation",
+          "Always produces feasible individuals"
+      ],
+      "correct": "ac"
+  },
+  {
+      "question": "The steady-state evolutionary scheme can modify (within an iteration):",
+      "answers": [
+          "All chromosomes in the future population",
+          "The weakest chromosome in the current population",
+          "All chromosomes in the current population",
+          "Any chromosome in the current population"
+      ],
+      "correct": "d"
+  },
+  {
+      "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 50 potential solutions. During evolution, selection is done based on roulette, ordered crossover (which generates a single descendant) and mutation by inversion. Specify how many evaluations of the fitness function have been performed after the first 10 generations.",
+      "answers": [
+          "2500",
+          "20",
+          "500"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "In evolutionary algorithms, the variation operators:",
+      "answers": [
+          "Are selection operators using roulette",
+          "Operate at the population level",
+          "Operate at the individual level",
+          "Can be crossover or mutation"
+      ],
+      "correct": "cd"
+  },
+  {
+      "question": "The efficiency of genetic algorithms (how quickly they get closer to the correct solution) depends on:",
+      "answers": [
+          "Initial conditions",
+          "Population size",
+          "Types of operators used"
+      ],
+      "correct": "abc"
+  },
+  {
+      "question": "In an evolutionary algorithm, the initial population:",
+      "answers": [
+          "Is randomly generated",
+          "Is generated before the start of the actual evolution",
+          "Is generated after each evolutionary cycle",
+          "Is generated using normal probability distribution",
+          "Is generated using uniform probability distribution"
+      ],
+      "correct": "ab"
+  },
+  {
+      "question": "When using the crossover operator, if one of the children is the same as one of the parents, then both parents must be identical:",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In a genetic algorithm, the mutation operation:",
+      "answers": [
+          "Can introduce infeasible individuals",
+          "Is applied to descendants produced by the recombination operation",
+          "Has a low probability",
+          "Is applied immediately before each selection stage of the next generation",
+          "Always produces feasible individuals"
+      ],
+      "correct": "ac"
+  },
+  {
+      "question": "The crossover operator is mandatory in evolutionary algorithms.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In evolutionary programming, the process is guided by the relative quality of individuals, as they are evaluated through comparison.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "By just looking at the initial population of a genetic algorithm, can we say whether it will be able to evolve the optimal solution?",
+      "answers": [
+          "No, because the evolution of this type of algorithm is not deterministic",
+          "Yes, a genetic algorithm will always evolve the optimal solution"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which of the following techniques is a selection method used in evolutionary algorithms?",
+      "answers": [
+          "By cutting points",
+          "By tournament",
+          "Hard selection"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 100 potential solutions. During evolution, selection is done based on roulette, crossover with a single cut (which generates a single descendant) and mutation by inversion. Specify how many evaluations of the fitness function have been performed after the first 10 generations.",
+      "answers": [
+          "1000",
+          "100",
+          "10000"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In evolutionary algorithms, the mutation operator:",
+      "answers": [
+          "Only deals with chromosomes represented similarly to a real case",
+          "Can help increase the precision of a local minimum/maximum",
+          "Changes the value of a gene by adding a positive or negative value",
+          "Changes the value of a gene with a random value from the value space"
+      ],
+      "correct": "bd"
+  },
+  {
+      "question": "In evolutionary algorithms, the recombination operator:",
+      "answers": [
+          "Is also called a crossover operator",
+          "Combines elements from multiple potential solutions",
+          "Is also called a mutation",
+          "Is known as representation"
+      ],
+      "correct": "ab"
+  },
+  {
+      "question": "In generational genetic algorithms:",
+      "answers": [
+          "Mutation and crossover operators are used",
+          "Chromosomes with real representation can be used",
+          "The selection operator is not used at all",
+          "The mutation operator is not used at all"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 30 potential solutions. During evolution, selection is done based on roulette, crossover with a single cut (which generates a single descendant) and mutation by inversion. Specify how many evaluations of the fitness function have been performed after the first 5 generations.",
+      "answers": [
+          "150",
+          "30",
+          "5"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In an algorithm from the class of evolutionary strategies, the mutation operation:",
+      "answers": [
+          "Is of the non-uniform type",
+          "Uses the population of children",
+          "Is performed iteratively",
+          "Chooses on average half of the individuals for mutation",
+          "Uses the current population"
+      ],
+      "correct": "ae"
+  },
+  {
+      "question": "The parent of ACO-type algorithms is:",
+      "answers": [
+          "Marco Dorigo",
+          "Charles Darwin",
+          "Andrew Ng",
+          "Peter Norvig"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Particle Swarm Optimization is an optimization technique based on:",
+      "answers": [
+          "A cooperative search process",
+          "A competitive search process"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the ACO algorithm, an ant will choose the next city to visit based on:",
+      "answers": [
+          "The pheromone on the edge to that city",
+          "Its fitness",
+          "Only the distance to that city"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "An ACO-type algorithm involves cooperation that is:",
+      "answers": [
+          "Cooperative",
+          "Competitive",
+          "Destructive"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "The ACO algorithm is an algorithm in which the solution identification is done in a:",
+      "answers": [
+          "Constructive manner",
+          "Generative manner",
+          "Deterministic manner"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "To solve the TSP problem, for building solutions, edges can be chosen:",
+      "answers": [
+          "Based on the cost of the edge",
+          "Based on the cost of the edge and the amount of pheromone on the edge",
+          "Based on the number of remaining nodes",
+          "Randomly"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "ACO-type algorithms identify the solution to an optimization problem in a:",
+      "answers": [
+          "Heuristic manner",
+          "Combinatorial manner",
+          "Deterministic manner"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the application of ACO to solve the TSP, an ant builds a solution through:",
+      "answers": [
+          "Deterministic, greedy, constructive search",
+          "Stochastic, greedy, constructive search",
+          "Deterministic search of another potential solution",
+          "Stochastic search of another potential solution",
+          "Heuristic search of another potential solution"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In the case of the traveling salesman problem with 5 cities, an ACO-type algorithm can work with a number of ants equal to:",
+      "answers": [
+          "25",
+          "50",
+          "1"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Can an ACO-type algorithm be applied to the problem of 'Exiting a maze'?",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "The population in an ACO algorithm is represented by:",
+      "answers": [
+          "The nodes of the graph",
+          "The edges of the graph",
+          "Ants"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "In ACO-type algorithms, an ant moves in the search space:",
+      "answers": [
+          "Based on the pheromone trail",
+          "Based on its own fitness",
+          "Based on the distance to the next city"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the case of the traveling salesman problem with n cities, m edges, and an ACO algorithm with f ants, the number of iterations performed in the ACO algorithm is equal to:",
+      "answers": [
+          "Number of ants",
+          "Number of cities",
+          "Number of edges"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "An ACO algorithm reaches the optimal solution through:",
+      "answers": [
+          "Exploring the graph of the cities",
+          "Perturbing the graph",
+          "Mutating and/or recombining solutions",
+          "Mutating and/or recombining ants"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "False negative values are:",
+      "answers": [
+          "Values predicted as negative, which are negative",
+          "Values predicted as positive, which are positive",
+          "Values predicted as positive, which are actually negative",
+          "Values predicted as negative, which are actually positive"
+      ],
+      "correct": "d"
+  },
+  {
+      "question": "In the case of weather prediction, an algorithm that used information collected in the last 10 days (all being sunny days) predicted for the next days the following: [sun, sun, clouds, clouds, sun, sun, sun, fog, fog, sun]. The recall of the prediction for the fog class is:",
+      "answers": [
+          "60%",
+          "20%",
+          "0%"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Which of the following statements about the selection process in an evolutionary algorithm is true?",
+      "answers": [
+          "In roulette selection, the individual with the best fitness score is always selected",
+          "In roulette selection, individuals with better fitness scores have higher chances of being selected",
+          "Rank-based selection has lower complexity than proportional selection",
+          "Tournament selection does not work with the entire population"
+      ],
+      "correct": "bd"
+  },
+  {
+      "question": "In the case of an evolutionary algorithm and the existence of a fitness function with negative values:",
+      "answers": [
+          "The roulette wheel selection mechanism can be used after scaling the values to the interval (0,1)",
+          "Tournament selection cannot be used",
+          "The roulette wheel selection can be used as in any other case"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which of the following problems can be solved using an ACO algorithm?",
+      "answers": [
+          "Sudoku",
+          "Traveling Salesman"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "ACO is an algorithm inspired by:",
+      "answers": [
+          "Bees",
+          "Ants",
+          "Flocks of birds"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Ant Colony Optimization is an optimization technique:",
+      "answers": [
+          "Inspired by the functioning of GPS devices",
+          "Based on a cooperative search process"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider the traveling salesman problem with n cities and m = n*(n-1)/2 edges, where cities are uniformly distanced (any edge between the n cities has the same cost c) and an ACO algorithm with 5 ants that leave a unit f of pheromone on each traversed edge. How many units of pheromone will be on the edge with the most pheromone after 5 steps performed by each ant, if the traveling salesman wants to visit all cities without returning to the starting city?",
+      "answers": [
+          "Exactly n * f",
+          "Less than n * f",
+          "More than n * f"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "For the traveling salesman problem with 5 cities, an edge will be part of the optimal path if:",
+      "answers": [
+          "It has a large amount of pheromone on it",
+          "All ants have included it in the path they traveled"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In PSO algorithms, particles can:",
+      "answers": [
+          "Randomly modify their fitness as they wish",
+          "Exchange information with their neighbors"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Given the traveling salesman problem and an ACO algorithm where each ant leaves f units of pheromone on any traversed edge. Until a moment t, the edge (a,b) has been traversed by k different ants. What is the amount of pheromone on this edge?",
+      "answers": [
+          "Exactly k * f units of pheromone",
+          "Exactly t * f units of pheromone",
+          "Less than k * f units of pheromone",
+          "More than k * f units of pheromone"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Considering a positive evaporation coefficient of pheromones, the amount of pheromone is adjusted:",
+      "answers": [
+          "By decreasing the amount of pheromone on all edges",
+          "By increasing the amount of pheromone on all edges",
+          "By keeping the amount of pheromone constant on all edges"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the case of the traveling salesman problem with 50 cities, an ACO-type algorithm can work with a number of ants equal to:",
+      "answers": [
+          "25",
+          "50",
+          "1"
+      ],
+      "correct": "a"
+  }
+]
