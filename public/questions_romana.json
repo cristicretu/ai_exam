@@ -646,5 +646,2042 @@
           "1"
       ],
       "correct": "a"
-  }
+  },
+  {
+      "question": "You have a dataset of different flowers, containing the dimensions and color of their petals. Your model needs to predict what type of flower it is for an input containing the dimensions and color of a flower's petals. This is:",
+      "answers": [
+          "A regression example",
+          "None of the above",
+          "A classification example"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Considering the problem of predicting the number of high grades (>=8) that a student obtains during the second year of college based on the number of high grades obtained in the first year of college, when they followed courses in 12 subjects. Knowing that all 200 students of the Romanian Computer Science specialization were subjected to the study, specify from how many examples this dataset is formed.",
+      "answers": [
+          "200"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "A researcher working in a weather analysis laboratory (meteorology) wants to predict the temperature for the next day. You, as a programmer, want to help him with this problem. What type of problem is this: is it classification or regression?",
+      "answers": [
+          "Classification",
+          "Regression"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "In the case of predicting Romania's status against COVID-19, an algorithm that used information collected in the last 10 days (all being days correctly labeled as 'lockdown') predicted for these following days: [lockdown, lockdown, state of emergency, state of emergency, lockdown, lockdown, lockdown, lifting restrictions, lifting restrictions, lockdown]. What is the recall of the prediction for the 'lifting restrictions' class?",
+      "answers": [
+          "0%",
+          "40%",
+          "60%",
+          "20%"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "What is the recall of classifier B?",
+      "answers": [
+          "90.8%",
+          "78.2%",
+          "83.9%",
+          "80.5%"
+      ],
+      "correct": "d"
+  },
+  {
+      "question": "In which of the following scenarios does a high accuracy value indicate a good machine learning model?",
+      "answers": [
+          "An expensive robot crosses a very busy road a thousand times a day. A machine learning model evaluates traffic situations and predicts when this robot can safely cross the street with an accuracy of 99.99%.",
+          "In a game of roulette, a small ball is thrown onto a wheel and eventually it lands in one of the 38 slots. Using visual features (the number of spins of the ball, the position of the wheel when the ball is thrown, the height relative to the wheel from which the ball was thrown), a machine learning model can predict the slot on which the ball will land with an accuracy of 14%.",
+          "A fatal but curable medical condition affects 0.01% of the population. A machine learning model uses the symptoms of the analyzed population as features and predicts this condition with an accuracy of 99.99%."
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "An algorithm that used the performance statistics of a basketball team predicted whether the team would win, lose, or tie a number of 10 games in a championship. The team won all 10 games, but the model predicted the following (win, tie, win, win, loss, loss, win, win, tie, loss). What is the precision of the prediction for the win class?",
+      "answers": [
+          "50%",
+          "100%"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "An algorithm that used the performance statistics of a basketball team predicted whether the team would win, lose, or tie a number of 10 games in a championship. The team won all 10 games, but the model predicted the following (win, tie, win, win, loss, loss, win, win, tie, loss). What is the recall of the prediction for the win class?",
+      "answers": [
+          "100%",
+          "50%",
+          "40%"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider two classification models A and B that are applied to the same dataset. Indicate which of the following statements are true.",
+      "answers": [
+          "If A has a better recall than B, then A is better.",
+          "If the precision of A is better than the precision of B, then A is better.",
+          "If A has better precision and recall than B, then A is probably better than B."
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "The 'true positive value' is 10 and the 'false positive value' is 17. What is the precision value?",
+      "answers": [
+          "10/27",
+          "1",
+          "10/17"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "An automatic tagging algorithm for 20 words (the first 10 being nouns, the next 6 verbs, and the last 4 adjectives) determined that the first 4 words and the last 2 words are nouns, the 2 middle words are verbs, and the rest are adjectives. What is the performance of the algorithm?",
+      "answers": [
+          "The accuracy is 40%",
+          "The recall of the noun classification is 40%"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Suppose we want to reduce the number of 'false positives'. Which of the following metrics should we improve?",
+      "answers": [
+          "Recall",
+          "Accuracy",
+          "Precision"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Classifier A has fewer false negatives, fewer false positives, and better recall than classifier B.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Suppose you are working on stock price prediction. You want to predict whether a company will declare bankruptcy in the next 7 days (by training on a dataset of similar companies that were previously in a bankruptcy situation). How would you treat this problem?",
+      "answers": [
+          "Regression",
+          "Classification"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "What does the method of least squares do?",
+      "answers": [
+          "Trains the dataset to maximize the sum of squared errors",
+          "Trains the dataset to minimize the sum of squared errors"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider a linear regression model y = x / 2 - 1. What is the precise value of the model for an input equal to 4?",
+      "answers": [
+          "1",
+          "4",
+          "2"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In a simple linear regression problem, with a single input variable: Y = w0 + w1 * x, if we change the input variable by 1 unit, how much will the prediction value change?",
+      "answers": [
+          "By 1",
+          "By the slope value w1",
+          "By the intercept value w0"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "The quality of a supervised learning algorithm can be measured by:",
+      "answers": [
+          "Robustness",
+          "Only scalability"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In a medical context, a regressor calculates the slope value between age (input) and health status (as a score from 1 to 10) - it obtains the value 0.8. Based on this fact, would you tell doctors that:",
+      "answers": [
+          "None of the answers.",
+          "Age is a good predictor for health",
+          "Age is not a good predictor for health"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Which of the following problems are regression problems?",
+      "answers": [
+          "Estimating the health status of a person based on information about people consulted in the last 2 months, people who were found to have been suffering or not.",
+          "Estimating the best route for a GPS system",
+          "Estimating the stock market course by fitting a curve to a series of past stock market courses"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Consider a linear regression problem where each of the 14 examples available is characterized by 3 attributes and an output value to be predicted. In the case of using the algorithm based on the least squares, the formula for identifying the regression model is W = Inverse(Transpose(X) * X) * Transpose(X) * Y. What is the dimension of W in this case?",
+      "answers": [
+          "4x1",
+          "3x1"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the case of the satisfaction problem (to identify the value of each Boolean variable xi, i=1,n, for which a logical expression dependent on these variables, for example F(X) = (x3 and x2 or (not x5)) or (x1 and x9), is evaluated to true) with 5 Boolean variables, the associated tree of the search space will have a number of leaves equal to",
+      "answers": [
+          "5",
+          "25",
+          "32"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "With the help of the confusion matrix we can calculate:",
+      "answers": [
+          "Only Precision",
+          "Only Accuracy",
+          "Only Recall",
+          "All of the above"
+      ],
+      "correct": "d"
+  },
+  {
+      "question": "The 'true positive value' is 20 and the 'false negative value' is 5. What is the recall value?",
+      "answers": [
+          "0/20",
+          "5/25",
+          "20/25"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Which of the following statements about decision trees is correct?",
+      "answers": [
+          "The decision nodes are located at the terminal levels of the tree, while the result nodes are at the internal levels.",
+          "Each leaf of the tree corresponds to a specific attribute or feature.",
+          "They are used to divide a collection of articles into smaller sets by successively applying decision rules.",
+          "Decision trees contain four types of nodes: decision nodes, hazard nodes, class nodes, and result nodes."
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Consider many values that can indicate whether a patient has heart problems or not. This problem is of type:",
+      "answers": [
+          "Classification",
+          "Regression"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the case of predicting the weather, an algorithm that used information collected in the last 10 days (all being sunny days) predicted for these following days: [sun, sun, clouds, clouds, sun, sun, sun, fog, fog, sun]. What is the recall of the prediction for the fog class?",
+      "answers": [
+          "20%",
+          "60%",
+          "0%"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "In the case of predicting the weather, an algorithm that used information collected in the last 10 days (all being sunny days) predicted for these following days: [sun, sun, clouds, clouds, sun, sun, sun, fog, fog, sun]. What is the accuracy of this prediction?",
+      "answers": [
+          "100%",
+          "60%",
+          "40%"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "A researcher wants to model a simple linear regression to find out if the socioeconomic status of a teacher can predict whether they work at a primary or secondary school. Why can't this be done?",
+      "answers": [
+          "Because socioeconomic status cannot be used as a predictive variable",
+          "Because there are not enough variables for analysis",
+          "Because the outcome variable is nominal, not continuous"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Suppose you want to predict the salary of an employee based on their experience. This is an example of:",
+      "answers": [
+          "Regression",
+          "Classification"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Suppose the classification model predicted true for a class whose actual value was actually false. This is an example of?",
+      "answers": [
+          "False positive",
+          "True positive",
+          "False negative",
+          "True negative"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "The method of least squares is used to optimize the function of a regressor by minimizing the deviations of the points in relation to their linear projection.",
+      "answers": [
+          "True",
+          "False"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In which of the following situations is it appropriate to use linear regression?",
+      "answers": [
+          "Determine the causality between education and life longevity",
+          "Estimate a relationship between prices and spaces/dimensions (m2) of apartments",
+          "Determine the factors that influence job choice",
+          "Estimate a relationship between production costs and output"
+      ],
+      "correct": "bd"
+  },
+  {
+      "question": "Which of the following methods can be used to solve a regression problem?",
+      "answers": [
+          "k-means",
+          "Logistic regression method",
+          "Least squares method"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "A linear regression model assumes 'a linear relationship between input variables and the single output variable'. What is the meaning of this description?",
+      "answers": [
+          "The output variable can be calculated through a linear combination of the input variables",
+          "The input variables can be calculated through a linear combination of the output variables",
+          "The output variable cannot be calculated through a linear combination of the input variables"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Consider a regression problem in which each of the 50 examples available for training has 5 positive attributes (features) and a single output. For one of the examples, the mathematical model of the regressor corresponds to the expression: 2.3 + 3.2 * 4 + 11.0 * 3 + (-11.2) * 2 + 55.2 * 1 + (-12.0) * x. What are the attribute values in this model?",
+      "answers": [
+          "2.3, 3.2, 11.0, -11.2, 55.2, -12.0",
+          "1, 4, 3, 2, 1, 13",
+          "4, 3, 2, 1, 13"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "What is the gradient descent method used for?",
+      "answers": [
+          "Calculating the error within a prediction model",
+          "Minimizing/optimizing the error obtained for a prediction model"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Specify in which variant of the gradient descent method, in one step, an example is evaluated and the prediction model is modified (based on the determined error).",
+      "answers": [
+          "Mini-batch gradient descent",
+          "Batch gradient descent",
+          "Stochastic gradient descent"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "For which of the following relationships can we use a regression algorithm?",
+      "answers": [
+          "The relationship between a person's gender and whether they have tattoos or not",
+          "The relationship between eye color (green, blue, brown) and hair color (blonde, brunette, etc.)",
+          "The relationship between weight and height",
+          "The relationship between political parties and general opinion about the laws given by them"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "We have a regression modeled as an equation of the form Y = 10X + 20. For X = 3.5, what is the value of the intercept?",
+      "answers": [
+          "20"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "If the relationship between two variables is perfectly linear, the correlation coefficient must be equal to -1 or 1.",
+      "answers": [
+          "False",
+          "True"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider a linear regression problem where each of the 14 examples available is characterized by 3 attributes and an output value to be predicted. In the case of using the algorithm based on the least squares, the formula for identifying the regression model is W = Inverse(Transpose(X) * X) * Transpose(X) * Y. What is the dimension of X in this case?",
+      "answers": [
+          "14 x 4",
+          "14 x 3",
+          "14 x 1"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which of the following statements about the gradient descent method are true?",
+      "answers": [
+          "It is a parameter-free method",
+          "It is an iterative method"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "When using the gradient descent method, the choice of the search direction does not matter as much.",
+      "answers": [
+          "False",
+          "True"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Which parameter determines the size of the improvement step considered at each iteration of the Gradient Descent?",
+      "answers": [
+          "Epoch",
+          "Batch size",
+          "Learning rate"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "In the case of the stochastic gradient descent algorithm, does one iteration coincide with one epoch?",
+      "answers": [
+          "It coincides",
+          "There are no epochs in this algorithm",
+          "It does not coincide"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Suppose two researchers have trained models to predict apartment prices based on their area. The models of the two researchers are described by the same coefficients. Does this mean that they used the same training data?",
+      "answers": [
+          "No",
+          "Yes"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Consider a linear regression model y = b0 + b1 * x. What will be the value predicted by the model for an input equal to 4 if b0 = -1 and b1 = 0.5?",
+      "answers": [
+          "1",
+          "4",
+          "2"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "In the case of solving a regression problem using a gradient descent algorithm where the cost function is convex, the optimization converges to",
+      "answers": [
+          "The global maximum",
+          "The local minimum",
+          "The global minimum"
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "The automatic learning method based on the gradient descent is",
+      "answers": [
+          "A method for optimizing (minimizing/maximizing) a function",
+          "A theoretical statistical result",
+          "A prediction model for continuous values"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "How many examples are used in one step for calculating the error and modifying the parameters of the prediction model in the case of the stochastic gradient descent algorithm?",
+      "answers": [
+          "All examples from the test set",
+          "Only one",
+          "All examples from the validation set"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Suppose w1 = 0.5, w0 = -1 and f(x) = w0 + w1 * x. What will f(4) be?",
+      "answers": [
+          "-1",
+          "1",
+          "-3.5",
+          "3.5"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Which of the following statements about the gradient descent method are correct?",
+      "answers": [
+          "In machine learning, gradient descent is used to determine if the labels of the prediction model need to be optimized.",
+          "Gradient descent is an optimization algorithm used to minimize a certain function iteratively in the direction of the steepest descent defined by the negative of the gradient. In machine learning, gradient descent is used to modify the parameters of the prediction model.",
+          "Gradient descent is an optimization algorithm used to maximize a certain function iteratively in the direction of the steepest descent defined by the negative of the gradient. In machine learning, gradient descent is used to modify the parameters of the prediction model."
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider a recognition problem of dog breeds (Pekingese, Golden Retriever, Husky, Doberman) solved using the one-versus-all approach on a dataset with 300 examples, each with 5 attributes. How many binary classifiers need to be built?",
+      "answers": [
+          "4",
+          "5",
+          "300"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Logistic regression can be applied to solve a problem of",
+      "answers": [
+          "Regression",
+          "Classification"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Suppose the problem of classifying messages (into spam = 1 and ham = 0) and solving it by using a logistic regression model. What should the values of the coefficients be so that the first example considered for training is always classified in the spam class (class 1), regardless of the value of the decision threshold applied to the sigmoid function?",
+      "answers": [
+          "Half of the coefficients are negative and half are positive",
+          "All coefficients have the value 1",
+          "The sum of the coefficients is 1",
+          "All coefficients have the value 0"
+      ],
+      "correct": "d"
+  },
+  {
+      "question": "Gradient descent is an algorithm used for solving problems of",
+      "answers": [
+          "Classification",
+          "Traveling Salesman type"
+      ],
+      "correct": "a"
+  },
+  {
+      "question": "Suppose that for a linear regression problem we have a training dataset, and for our dataset, we manage to find w0 and w1 such that f(w0, w1) = 0. Which of the following statements are true?",
+      "answers": [
+          "It is not possible. By the definition of f(w0, w1), it is not possible to have a w0 and w1 such that f is 0.",
+          "We can perfectly predict the value of y even for new examples we haven't seen.",
+          "For those values of w0 and w1 that satisfy f(w0, w1) = 0, we have hw(x(i)) = y(i) for each training example (x(i), y(i))."
+      ],
+      "correct": "c"
+  },
+  {
+      "question": "Which version of the gradient descent algorithm modifies the prediction model coefficients using, in one step, a single example from the training data?",
+      "answers": [
+          "Batch gradient descent",
+          "Stochastic gradient descent"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "Consider a linear regression model for estimating apartment prices (P) based on their area (S) and their age (V). Which of the following models are linear in these attributes?",
+      "answers": [
+          "P(S, V) = w0 + w1 * log(S) + w2 * V",
+          "P(S, V) = w0 + w1 * S + w2 * V",
+          "P(S, V) = w0 + w1 * S + w2 * V * V",
+          "P(S, V) = w0 + w1 * S + log(w2) * V"
+      ],
+      "correct": "b"
+  },
+  {
+      "question": "What is the learning rate used for in the Gradient Descent method?",
+      "answers": [
+          "It remembers the error after each epoch",
+          "It helps calculate the error after each epoch",
+          "It adjusts the convergence rate towards a local/global minimum based on the calculated gradient"
+      ],
+      "correct": "c"
+  },
+  {
+    "question": "When the Descending Gradient method is initiated near a solution point, it will converge very quickly.",
+    "answers": [
+        "False",
+        "True"
+    ],
+    "correct": "a"
+},
+{
+    "question": "For a linear regression model optimized using the descending gradient technique, the improvement of coefficients is done iteratively by minimizing",
+    "answers": [
+        "The error function",
+        "Epochs",
+        "The size of the training batch"
+    ],
+    "correct": "a"
+},
+{
+    "question": "In the case of the stochastic gradient descent algorithm, does one iteration coincide with one epoch?",
+    "answers": [
+        "There are no epochs in this algorithm",
+        "Does not coincide",
+        "Coincides"
+    ],
+    "correct": "b"
+},
+{
+    "question": "Is logistic regression a supervised learning method?",
+    "answers": [
+        "No",
+        "Yes"
+    ],
+    "correct": "b"
+},
+{
+    "question": "In the case of a problem of recognizing dog breeds (Pekinese, Golden Retriever, Husky, Doberman), solving it using the one-versus-all approach on a dataset with 300 examples, each with 5 attributes, requires building a number of binary classifiers equal to",
+    "answers": [
+        "5",
+        "300",
+        "4"
+    ],
+    "correct": "c"
+},
+{
+    "question": "Logistic regression is a method for solving problems of",
+    "answers": [
+        "Clustering",
+        "Regression",
+        "Classification"
+    ],
+    "correct": "c"
+},
+{
+    "question": "What would you do if you wanted to train a logistic regression algorithm on the same data to take less time and also have comparatively similar accuracy?",
+    "answers": [
+        "Decrease the learning rate and decrease the number of iterations",
+        "Increase the learning rate and decrease the number of iterations",
+        "Increase the learning rate and increase the number of iterations",
+        "Decrease the learning rate and increase the number of iterations"
+    ],
+    "correct": "b"
+},
+{
+    "question": "Which of the following options is a machine learning method for solving a classification problem?",
+    "answers": [
+        "Linear regression",
+        "Logistic regression",
+        "Polynomial regression"
+    ],
+    "correct": "b"
+},
+{
+    "question": "The machine learning method based on the descending gradient is",
+    "answers": [
+        "A theoretical statistical result",
+        "A method for optimizing (minimizing/maximizing) a function",
+        "A model for predicting continuous values"
+    ],
+    "correct": "b"
+},
+{
+    "question": "Training a regression model using the gradient descent method will identify regression model coefficients that are",
+    "answers": [
+        "Always negative numbers",
+        "Real numbers",
+        "Always positive numbers"
+    ],
+    "correct": "b"
+},
+{
+    "question": "Assume w1 = 1.5, w0 = 0, and f(x) = w0 + w1 * x. What will f(2) be?",
+    "answers": [
+        "1",
+        "2",
+        "3",
+        "4"
+    ],
+    "correct": "c"
+},
+{
+    "question": "The evaluation of a logistic regression algorithm can be performed using",
+    "answers": [
+        "MAE (mean average error)",
+        "Accuracy"
+    ],
+    "correct": "b"
+},
+{
+    "question": "What is the learning rate used for in the Gradient Descent method?",
+    "answers": [
+        "It is used to control the step size during the iterative optimization process",
+        "It is used to calculate the error in a prediction model",
+        "It is used to determine the distribution of a training set"
+    ],
+    "correct": "a"
+},
+{
+    "question": "How many examples are used in one step to calculate the error and modify the parameters of the prediction model in the case of the stochastic gradient descent algorithm?",
+    "answers": [
+        "All examples from the validation set",
+        "Only one",
+        "All examples from the test set"
+    ],
+    "correct": "b"
+},
+{
+    "question": "What is the Gradient Descent method used for?",
+    "answers": [
+        "Calculating the error in a prediction model",
+        "Calculating the distribution of a training set",
+        "Minimizing/Optimizing the error obtained for a prediction model"
+    ],
+    "correct": "c"
+},
+{
+    "question": "Consider the following three neurons in an artificial neural network, each having as activation function: Neuron #1: sigmoid(x) = 1 / (1 + exp(-x)), Neuron #2: identity(x) = x, Neuron #3: step(x) = 0, if x <= 1 and step(x) = 1, if x > 1. Each neuron receives an input = -5. Which of the neurons has the largest output?",
+    "answers": [
+        "Neuron 3",
+        "Neuron 2",
+        "Neuron 1"
+    ],
+    "correct": "c"
+},
+{
+    "question": "Select the correct statements regarding the method based on the descending gradient.",
+    "answers": [
+        "The descending gradient is an optimization algorithm used to maximize a certain function iteratively in the direction of the steepest descent defined by the negative of the gradient. In machine learning, the descending gradient is used to modify the parameters of the prediction model.",
+        "The descending gradient is an optimization algorithm used to minimize a certain function iteratively in the direction of the steepest descent defined by the negative of the gradient. In machine learning, the descending gradient is used to modify the parameters of the prediction model.",
+        "In machine learning, the descending gradient is used to determine if the labels of the prediction model need to be optimized."
+    ],
+    "correct": "b"
+},
+{
+    "question": "George Popescu developed the following forecasting model: Y = 36 + 4X, where Y = demand for air conditioners and X = outside temperature. What is the demand for air conditioners at a temperature of 40 degrees C?",
+    "answers": [
+        "196"
+    ],
+    "correct": "a"
+},
+{
+    "question": "Logistic regression can be applied to solve a problem of",
+    "answers": [
+        "Clustering",
+        "Classification",
+        "Regression"
+    ],
+    "correct": "b"
+},
+{
+    "question": "Consider a regression problem where each of the 100 examples available for training has 6 attributes (features) and a single output. For one of the examples, the mathematical model of the regressor corresponds to the expression 10.0 + 5.4 * 8 + (-10.2) * 5 + (-0.1) * 22 + 101.4 * (-5) + 0.0 * 2 + 12.0 * (-3) = -543.0. What happens to the output when the fifth attribute increases by one unit?",
+    "answers": [
+        "The output does not change",
+        "The output also increases by one unit",
+        "The output also increases by two units"
+    ],
+    "correct": "a"
+},
+{
+    "question": "Consider a problem of recognizing one of the musical notes in images. Initially, a training dataset consisting of 10 black-and-white images of 3x5 pixels is used. The problem is to be solved using a classical neural network with 2 hidden layers, each with 20 neurons. All neurons in the network have sigmoid activation functions. Specify the number of neurons in the input layer needed to process these images raw.",
+    "answers": [
+        "10",
+        "15",
+        "25"
+    ],
+    "correct": "b"
+},
+{
+    "question": "What is the role of the sigmoid function in an ANN?",
+    "answers": [
+        "Error optimization",
+        "Error calculation",
+        "Activation"
+    ],
+    "correct": "c"
+},
+{
+    "question": "Consider three neurons in an artificial neural network, each having as activation function: Neuron #1: sigmoid(x) = 1 / (1 + exp(-x)), Neuron #2: identity(x) = x, Neuron #3: step(x) = 0, if x <= 1 and step(x) = 1, if x > 1. Each neuron receives an input = -3. Which of the neurons has the smallest output?",
+    "answers": [
+        "Neuron 3",
+        "Neuron 2",
+        "Neuron 1"
+    ],
+    "correct": "a"
+},
+{
+    "question": "The activation values of the neurons in a 'hidden layer,' having the sigmoid activation function applied, are always in the interval (0, 1).",
+    "answers": [
+        "False",
+        "True"
+    ],
+    "correct": "b"
+},
+{
+  "question": "An artificial neural network must be trained to predict the possibility of making annual trips by a person using information about the living area and their salary, presented in the following table. The neural network has a hidden layer with two neurons with the activation function being the identity function (f(x) = x), and the output layer uses a sigmoid activation with a threshold of 0.5. Each initial weight is 0.5, and the training is based on a stochastic gradient descent algorithm that uses a learning rate of 0.1. What is the learning accuracy after the first epoch of the network?",
+  "answers": [
+    "100%",
+    "70%",
+    "25%"
+  ],
+  "correct": "c"
+},
+{
+  "question": "A marketing consultant wants to analyze whether an advertisement worked or not to help sell a product, having a specific target group of people, prediction based on the number of hours spent in front of the TV. He received various advice from his colleagues. Which one should he listen to?",
+  "answers": [
+    "Logistic regression is not suitable because only one predicted variable is accepted.",
+    "Logistic regression is not suitable for making this prediction.",
+    "Logistic regression is fully suitable in this case.",
+    "Logistic regression is not suitable because the dependent variable has only 2 categories."
+  ],
+  "correct": "c"
+},
+{
+  "question": "Specify when an artificial neural network improves its weights based on error.",
+  "answers": [
+    "in the feed-forward step",
+    "in no step",
+    "in the backpropagation step"
+  ],
+  "correct": "c"
+},
+{
+  "question": "A researcher working in a weather analysis laboratory wants to predict whether it will rain the next day at 5 PM or not. You, as a programmer, need to help him with this problem. What type of problem is this: is it classification or regression?",
+  "answers": [
+    "Regression",
+    "Classification"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following is a loss function?",
+  "answers": [
+    "None of the above",
+    "Mean squared error",
+    "Sigmoid function"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Using ANN, you need to build a binary classifier for recognizing cucumbers (y = 1) and watermelons (y = 0). Which of these activation functions would you recommend for use in the output layer?",
+  "answers": [
+    "ReLU",
+    "Sigmoid"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Consider three neurons in an artificial neural network with the following activation functions: Neuron #1: sigm(x) = 1 / (1 + exp(-x)), Neuron #2: ident(x) = x, Neuron #3: step(x) = 0, if x <= 1 and step(x) = 1, if x > 1. Each neuron receives an input = -3. Which of the neurons has the highest output?",
+  "answers": [
+    "Neuron 1",
+    "Neuron 2",
+    "Neuron 3"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What does a neuron calculate?",
+  "answers": [
+    "A neuron calculates a linear function (z = Wx + b) followed by an activation function.",
+    "A neuron calculates an activation function followed by a linear function (z = Wx + b).",
+    "A neuron calculates an average of errors followed by an activation function."
+  ],
+  "correct": "a"
+},
+{
+  "question": "An artificial neural network will be used to predict the chocolate egg production of a confectionery based on a set of 100 pieces of information about the price of ingredients and the average number of customers of the confectionery in a month. The number of nodes in the input layer of the network will be:",
+  "answers": [
+    "2",
+    "100",
+    "80"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Consider three neurons in an artificial neural network with the following activation functions: Neuron #1: sigm(x) = 1 / (1 + exp(-x)), Neuron #2: ident(x) = x, Neuron #3: step(x) = 0, if x <= 1 and step(x) = 1, if x > 1. Each neuron receives an input = 5. Which of the neurons has the highest output?",
+  "answers": [
+    "Neuron 1",
+    "Neuron 2",
+    "Neuron 3"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following parameters can be configured for an artificial neural network for solving a classification problem?",
+  "answers": [
+    "Number of attributes",
+    "Learning rate"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Consider the following trained artificial neural network that receives examples with 2 Boolean attributes and whose neuron uses the identity activation function f(x) = x. Which of the following logical functions are approximated with the help of this network?",
+  "answers": [
+    "OR",
+    "NOT AND",
+    "XOR",
+    "AND"
+  ],
+  "correct": "OR"
+},
+{
+  "question": "The logistic function used in the logistic regression algorithm has the codomain:",
+  "answers": [
+    "(-infinity, 0)",
+    "[0, infinity)",
+    "(-infinity, infinity)",
+    "(0, 1)"
+  ],
+  "correct": "d"
+},
+{
+  "question": "In the case of recognizing a digit in base 4 (based on an image that contains a single digit in base 4), solving it by approaching a one-versus-all logistic regression generates the following scores for an image: 0.2, 0.3, 0.6, 0.5. Which digit appears in that image?",
+  "answers": [
+    "The first digit",
+    "The second digit",
+    "The third digit",
+    "The fourth digit"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Assume the problem of classifying messages (in spam = 1 and ham = 0) and solving it using a logistic regression model. What should the values of the coefficients be so that the first example considered for training is always classified in the spam class (class 1), regardless of the value of the decision threshold applied to the sigmoid function?",
+  "answers": [
+    "The sum of the coefficients must be 1",
+    "All coefficients have the value 0",
+    "Half of the coefficients are negative and half are positive",
+    "All coefficients have the value 1"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following problems can be solved with a k-means algorithm?",
+  "answers": [
+    "Finding different musical genres in a collection of audio files.",
+    "Finding the number of moves needed to solve a Sudoku puzzle.",
+    "Predicting the next company that will have an increase in the stock market."
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following statements are true?",
+  "answers": [
+    "K-means is an unsupervised learning algorithm because it does not require labeled training data.",
+    "When clustering, we want to put two objects with different characteristics in the same cluster."
+  ],
+  "correct": "a"
+},
+{
+  "question": "A neuron can learn using:",
+  "answers": [
+    "The crossover rule",
+    "The perceptron rule",
+    "The mutation rule"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following statements about the K-means algorithm are NOT correct?",
+  "answers": [
+    "K-means does not perform very well on sets with many dimensions.",
+    "For different initializations, the K-means algorithm will give the same clustering results each time."
+  ],
+  "correct": "b"
+},
+{
+  "question": "Using K-means and having 3 centroids (0,1), (2,1), (-1,2), the points (2,3) and (2,0.5) will be assigned to the same cluster?",
+  "answers": [
+    "Yes",
+    "No"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Consider the following data for a clustering problem: x1 = 2, x2 = 4, x3 = 5, x4 = 10, x5 = 12. The k-means learning algorithm (with Euclidean distance) is applied until convergence starting from the centroids µ1 = 1, µ2 = 7. What is the maximum number of iterations performed?",
+  "answers": [
+    "1000",
+    "100",
+    "2"
+  ],
+  "correct": "c"
+},
+{
+  "question": "What are some common considerations and requirements in a clustering algorithm?",
+  "answers": [
+    "We must know the number of clusters.",
+    "To perform cluster analysis, we must have a measure of similarity for the data studied."
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the k-means algorithm, the initial clusters can be chosen from:",
+  "answers": [
+    "Only from the training data",
+    "These variables do not need to be initialized",
+    "From the densest regions in the examples"
+  ],
+  "correct": "c"
+},
+{
+  "question": "For a clustering problem, a k-means algorithm can be evaluated using:",
+  "answers": [
+    "Mean absolute error",
+    "Mean squared error",
+    "Internal evaluation indices"
+  ],
+  "correct": "c"
+},
+{
+  "question": "The statement 'Clustering must be done on a dataset with at least 300 examples' is:",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Assume the existence of 3 centroids: µ1 = [1, 2], µ2 = [-3, 0], µ3 = [4, 2]. Determine the class to which an example from the training set x = [-1, 2] belongs after the first iteration of the k-means algorithm.",
+  "answers": [
+    "Class 3",
+    "Class 1",
+    "Class 2"
+  ],
+  "correct": "b"
+},
+{
+  "question": "The k-means algorithm is an iterative one in which 2 steps are repeated. Which of the following steps can be executed within this loop during training?",
+  "answers": [
+    "Initializing the centroids with random values",
+    "Moving the centroids by modifying their attributes",
+    "Testing on the validation set"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following problems can be solved using an ACO algorithm?",
+  "answers": [
+    "Sudoku",
+    "Traveling Salesman",
+    "Exiting a maze"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the case of the traveling salesman problem with 100 cities, an ACO-type algorithm can work with a number of ants equal to:",
+  "answers": [
+    "100",
+    "10",
+    "1"
+  ],
+  "correct": "a"
+},
+{
+  "question": "An algorithm that used basketball team performance statistics predicted whether the team would win, lose, or draw 10 games in a championship. The team won all 10 games, but the model predicted the following (win, draw, win, win, loss, loss, win, win, draw, loss). What is the prediction accuracy for the loss class?",
+  "answers": [
+    "100%",
+    "50%",
+    "0%"
+  ],
+  "correct": "c"
+},
+{
+  "question": "In the case where we want to reduce the number of 'false positives', which of the following metrics should we improve?",
+  "answers": [
+    "Recall",
+    "Precision",
+    "Accuracy"
+  ],
+  "correct": "b"
+},
+{
+  "question": "What is an example of a True Negative?",
+  "answers": [
+    "You predicted that your favorite basketball team would win and they actually won.",
+    "You predicted that your favorite basketball team would win and they actually lost.",
+    "You predicted that your favorite basketball team would lose and they actually lost."
+  ],
+  "correct": "c"
+},
+{
+  "question": "If the relationship between two variables is perfectly linear, the correlation coefficient must be equal to -1 or 1.",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What is the Gradient Descent method useful for?",
+  "answers": [
+    "Minimizing/Optimizing the error obtained for a prediction model",
+    "Calculating the error in a prediction model",
+    "Calculating the distribution of a training set"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Consider a regression problem where each of the 200 examples available for training has 5 natural attributes and a single output. For one of the examples, the mathematical model of the regressor corresponds to the expression 3.2 + 22.2 * 9 + (-2.11) * 6 + (-5.34) * 13 + 2.55 * 0 + 23.0 * (-32) = -13538. What is the value corresponding to the intercept in the presented multivariate model?",
+  "answers": [
+    "3.2"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Mr. Sorescu developed the following forecasting model: Y = 32 + (-2.3)X, where Y = heating bill price and X = outdoor temperature. What is the value of the heating bill for a temperature of -30 degrees C?",
+  "answers": [
+    "101"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Is logistic regression a supervised learning model?",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "How many local minimum points are there in this graph?",
+  "answers": [
+    "3",
+    "1",
+    "2"
+  ],
+  "correct": "2"
+},
+{
+  "question": "In a simple linear regression problem with a single input variable (x) and a single output variable (y), the linear equation would be y = ax + b; where a and b are ___ and ___ respectively.",
+  "answers": [
+    "slope, intercept"
+  ],
+  "correct": "a"
+},
+{
+  "question": "A researcher wants to model a simple linear regression to see if the socioeconomic status of a teacher can predict whether they work at a primary or secondary school. Why can't this be done?",
+  "answers": [
+    "Because there are not enough variables for analysis",
+    "Because socioeconomic status cannot be used as a predictive variable",
+    "Because the outcome variable is nominal, not continuous"
+  ],
+  "correct": "c"
+},
+{
+  "question": "For which of these relationships could we use a regression analysis?",
+  "answers": [
+    "The relationship between weight and height",
+    "The relationship between political party affiliation and opinion on abortion",
+    "The relationship between eye color (blue, brown, etc.) and hair color (blonde, etc.)"
+  ],
+  "correct": "a"
+},
+{
+  "question": "In the context of the traveling salesman problem, a generational evolutionary algorithm starts with a population of 60 potential solutions. During evolution, selection is done based on roulette, crossover with a single cut (which generates a single offspring), and mutation by inversion. Specify how many evaluations of the fitness function were performed after the first 7 generations.",
+  "answers": [
+    "7",
+    "60",
+    "420"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Which of the following conditions can be used as a stopping criterion in a generational evolutionary algorithm?",
+  "answers": [
+    "Reaching the maximum number of generations",
+    "Identifying the optimal solution",
+    "Reaching the maximum number of individuals in the population",
+    "Complete exploration of the search space"
+  ],
+  "correct": "ab"
+},
+{
+  "question": "The selection operator works at the level of:",
+  "answers": [
+    "Individual",
+    "Population"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In an ACO-type algorithm, the search operators are of the type:",
+  "answers": [
+    "Participative",
+    "Constructive",
+    "Random"
+  ],
+  "correct": "b"
+},
+{
+  "question": "What is the role of an activation function in a perceptron?",
+  "answers": [
+    "The role of the activation function is to activate the perceptron and control the linearity of the model."
+  ],
+  "correct": "The role of the activation function is to activate the perceptron and control the linearity of the model."
+},
+{
+  "question": "Consider three neurons in an artificial neural network with the following activation functions: 1. Neuron #1: sigm(x) = 1 / (1 + exp(-x)) 2. Neuron #2: ident(x) = x 3. Neuron #3: step(x) = 0, if x <= 1 and step(x) = 1, if x > 1 Each neuron receives an input of -3. Which neuron has the highest output?",
+  "answers": [
+    "Neuron 1",
+    "Neuron 2",
+    "Neuron 3"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Using ANN, you need to build a binary classifier to recognize cucumbers (y=1) and melons (y=0). Which of these activation functions would you recommend using in the output layer?",
+  "answers": [
+    "ReLU",
+    "Sigmoid"
+  ],
+  "correct": "b"
+},
+{
+  "question": "For two different clustering runs using K-Means (and the same dataset), is it expected to obtain the same clusters?",
+  "answers": [
+    "Yes",
+    "No"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following conditions can lead to the completion of training a K-Means model?",
+  "answers": [
+    "A fixed number of iterations",
+    "The centroids do not change between successive iterations.",
+    "Hardware resource limits"
+  ],
+  "correct": "b"
+},
+{
+  "question": "The choice of k (number of clusters) from an algorithmic point of view depends on:",
+  "answers": [
+    "It is a personal choice that should not be discussed in public",
+    "It is proportional to the hardware capabilities of the system running the training",
+    "It depends on the requirements/expectations we have from the data set we are studying"
+  ],
+  "correct": "c"
+},
+{
+  "question": "What properties characterize a data grouping process?",
+  "answers": [
+    "Objects should be different from objects in other groups",
+    "Only crossover is applied to obtain new genetic material",
+    "Group homogeneity"
+  ],
+  "correct": "ac"
+},
+{
+  "question": "A K-means algorithm can be evaluated using",
+  "answers": [
+    "Internal evaluation indices",
+    "Precision (if we have pre-labeled data)",
+    "Accuracy (if we have pre-labeled data)"
+  ],
+  "correct": "abc"
+},
+{
+  "question": "The least squares method can be used for the following problems:",
+  "answers": [
+    "Determining the passability of a student (admitted/rejected)",
+    "Detecting diabetes for a person (diabetic or not)",
+    "Learning level for a certain subject (how much desire a student has to learn a subject, based on the outside temperature)"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Which of the following measures can evaluate performance in the case of a classification problem?",
+  "answers": [
+    "Accuracy",
+    "Precision",
+    "Recall"
+  ],
+  "correct": "abc"
+},
+{
+  "question": "Can an ACO-type algorithm be applied to the problem of the type 'Solution to exit a maze'?",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Accuracy is an evaluation measure that indicates whether a system has correctly classified the instances in a data set.",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Given two chromosomes c1 = (0,1,1,0,1,0,1,1) and c2 = (0,0,1,1,0,1,1,1), if a crossover is performed with a cut point after the 3rd element, which of the following chromosomes could be a resulting child?",
+  "answers": [
+    "(0, 1, 1, 1, 0, 1, 1, 1)",
+    "(0, 1, 1, 0, 0, 1, 1, 1)",
+    "None"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What is the maximum number of children that can result from a crossover with a cut point on two chromosomes c1 and c2?",
+  "answers": [
+    "1",
+    "2",
+    "Any number"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Explain the concept of modularity in the context of communities in complex networks.",
+  "answers": [
+    "Modularity refers to the structure of networks where nodes are densely connected within modules but sparsely connected between modules."
+  ],
+  "correct": "Modularity refers to the structure of networks where nodes are densely connected within modules but sparsely connected between modules."
+},
+{
+  "question": "Which of the following statements is NOT true about linear regression?",
+  "answers": [
+    "Identifies correlations of inputs for a result with a continuous value.",
+    "Predicts the outcome of a binary variable using continuous input data.",
+    "Quantifies a relationship between two continuous variables.",
+    "Models a linear relationship for two continuous variables."
+  ],
+  "correct": "b"
+},
+{
+  "question": "We have a regression modeled as an equation of the form Y = 10X + 20. For X = 3.5, what is the value of the intercept?",
+  "answers": [
+    "20"
+  ],
+  "correct": "a"
+},
+{
+  "question": "In a medical context, a regressor calculates the slope value between age (input) and health status (as a score from 1 to 10) - it obtains a value of 0.8. Based on this fact, would you tell doctors that:",
+  "answers": [
+    "Age is a good predictor for health",
+    "Age is not a good predictor for health",
+    "None of the answers."
+  ],
+  "correct": "a"
+},
+{
+  "question": "Classification is appropriate when",
+  "answers": [
+    "Attempting to predict continuous values",
+    "Attempting to predict discrete values",
+    "Both A and B but depends on the context"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Using a confusion matrix, we can calculate",
+  "answers": [
+    "Recall",
+    "Precision",
+    "Both values"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Using a logistic regression model, we can classify",
+  "answers": [
+    "Binary",
+    "Multi-class"
+  ],
+  "correct": "ab"
+},
+{
+  "question": "Which of the following statements about the K-means algorithm are NOT correct?",
+  "answers": [
+    "For different initializations, the K-means algorithm will give the same clustering results each time.",
+    "K-means is sensitive to outliers.",
+    "K-means does not perform very well on sets with many dimensions."
+  ],
+  "correct": "a"
+},
+{
+  "question": "Using K-means and having 3 centroids (0,1), (2,1), (-1,2), will the points (2,3) and (2,0.5) be assigned to the same cluster?",
+  "answers": [
+    "Yes",
+    "No"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What are some common considerations and requirements in a clustering algorithm?",
+  "answers": [
+    "To perform cluster analysis, we need a measure of similarity for the data studied.",
+    "We must be able to handle different types of attributes (e.g., numeric, categorical).",
+    "We must necessarily know the number of clusters."
+  ],
+  "correct": "ab"
+},
+{
+  "question": "In the ACO algorithm, an ant will choose the next city to visit based on",
+  "answers": [
+    "Its fitness",
+    "The distance to that city and pheromone levels"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the case of the traveling salesman problem with 50 cities, an ACO-type algorithm can work with a number of ants equal to",
+  "answers": [
+    "5",
+    "25",
+    "50"
+  ],
+  "correct": "bc"
+},
+{
+  "question": "The ACO algorithm is an algorithm in which the identification of the solution is carried out in a constructive manner",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following statements about Genetic Algorithms (GA) are correct?",
+  "answers": [
+    "Both crossover and mutation are applied in each generation.",
+    "The entire population is replaced with the resulting offspring.",
+    "It uses real-value-based representation."
+  ],
+  "correct": "ab"
+},
+{
+  "question": "A Genetic Algorithm (GA) for optimization is most likely to succeed in the following scenario:",
+  "answers": [
+    "A small population with fit and similar individuals.",
+    "A large population with fit and similar individuals.",
+    "A small and diverse population with fit individuals.",
+    "A large and diverse population with fit individuals."
+  ],
+  "correct": "d"
+},
+{
+  "question": "What is the fitness value of the following chromosomes: x1 = 87123532, x2 = 83921685?",
+  "answers": [
+    "x1 = 1, x2 = -1"
+  ],
+  "correct": "x1 = 1, x2 = -1"
+},
+{
+  "question": "Genetic Algorithms are:",
+  "answers": [
+    "A class of algorithms that attempt to build solutions by introducing evolution and selection of the best candidate in a population of candidate solutions.",
+    "Methods based on the theory of natural selection and biological evolution to solve optimization problems.",
+    "A heuristic search method used in artificial intelligence.",
+    "All of the above."
+  ],
+  "correct": "bc"
+},
+{
+  "question": "Genetic Algorithms. Termination Condition:",
+  "answers": [
+    "Multiple termination criteria can be combined.",
+    "Determines when the fitness of a population should be calculated.",
+    "Is checked at each population.",
+    "Should be avoided to achieve faster evolution."
+  ],
+  "correct": "ac"
+},
+{
+  "question": "In the case of the traveling salesman problem with n cities, m edges, and an ACO algorithm with f ants, the number of iterations performed within the ACO algorithm is equal to:",
+  "answers": [
+    "The number of ants",
+    "The number of cities",
+    "The number of edges"
+  ],
+  "correct": "b"
+},
+{
+  "question": "For the traveling salesman problem with 5 cities, an edge will be part of the optimal path if:",
+  "answers": [
+    "All ants have included it in the path taken by each of them.",
+    "The best ant has included it in the path taken by it.",
+    "It has a large amount of pheromone on it."
+  ],
+  "correct": "bc"
+},
+{
+  "question": "The search process in ACO-type algorithms is:",
+  "answers": [
+    "Heuristic",
+    "Cooperative",
+    "Competitive",
+    "Deterministic"
+  ],
+  "correct": "ab"
+},
+{
+  "question": "Suppose you are working on predicting stock market prices. You want to predict whether a company will declare bankruptcy in the next 7 days (by training on a dataset of similar companies that have previously been put in the situation of bankruptcy). How would you treat this problem?",
+  "answers": [
+    "Classification",
+    "Regression"
+  ],
+  "correct": "a"
+},
+{
+  "question": "'True positive value' is 10 and 'false positive value' is 17. What is the precision value?",
+  "answers": [
+    "10/27"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Using the confusion matrix, we can calculate:",
+  "answers": [
+    "Recall",
+    "Precision",
+    "Accuracy",
+    "All of the above"
+  ],
+  "correct": "d"
+},
+{
+  "question": "Suppose you need to predict an employee's salary based on their experience. This is an example of:",
+  "answers": [
+    "Classification",
+    "Regression"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the case of predicting the state of Romania against COVID-19, an algorithm that used information collected in the last 10 days (all being days correctly labeled as 'lockdown') predicted for these days the following: [lockdown, lockdown, state of emergency, state of emergency, lockdown, lockdown, lockdown, lifting restrictions, lifting restrictions, lockdown]. What is the recall of the prediction for the class 'lifting restrictions'?",
+  "answers": [
+    "60%",
+    "40%",
+    "20%",
+    "0%"
+  ],
+  "correct": "d"
+},
+{
+  "question": "False negative values are:",
+  "answers": [
+    "Values predicted as negative, which are actually positive",
+    "Values predicted as positive, which are actually negative",
+    "Values predicted as negative, which are negative",
+    "Values predicted as positive, which are positive"
+  ],
+  "correct": "a"
+},
+{
+  "question": "To plan how to schedule its programs, a local television station wants to study the television viewing habits of individuals in a certain area. The television executives called a number of people randomly to the studio and asked them various aspects related to their TV habits. In particular, they asked people who are of age x how many hours of television they watched last week, y. What is the equation of the linear regression model for the data in the image?",
+  "answers": [
+    "y = 0.124x + 3.275",
+    "y = 3.275x + 0.124",
+    "x = 0.124y + 3.275",
+    "x = 3.275y + 0.124"
+  ],
+  "correct": "y = 0.124x + 3.275"
+},
+{
+  "question": "The formula for simple linear regression is:",
+  "answers": [
+    "lnY = β1 + βlnX",
+    "Y = A·X^β",
+    "Y = β1 + β2X",
+    "Y = β1 + β2X + β3X^2"
+  ],
+  "correct": "c"
+},
+{
+  "question": "The least squares method:",
+  "answers": [
+    "Trains the dataset to maximize the sum of squared errors",
+    "Trains the dataset to minimize the sum of squared errors"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Data was collected on daily temperature and how much money an ice cream company made. The temperature varies between 60 and 90 degrees Fahrenheit. The least squares regression line is calculated. Which of the following statements best describes using the previous information to predict sales when the temperature is 50 degrees Fahrenheit?",
+  "answers": [
+    "It is not possible to calculate the number of sales",
+    "The prediction is reliable because we use regression",
+    "The prediction may be useful but will be less reliable given that we have a value lower than the interval in our dataset"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Based on this data, approximately how old is a person who spent 8 hours in front of the television?",
+  "answers": [
+    "38 years old",
+    "22 years old",
+    "27 years old",
+    "53 years old"
+  ],
+  "correct": "38 years old"
+},
+{
+  "question": "What is the maximum integer value representable with 7 bits?",
+  "answers": [
+    "127"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What is the time complexity of the following code sequence?",
+  "answers": [
+    "O(n)",
+    "O(n log n)",
+    "O(n sqrt(n))",
+    "O(n log(log(n)))",
+    "O(n^2)"
+  ],
+  "correct": "O(n log n)"
+},
+{
+  "question": "Which of the following is considered a disadvantage of the K-Means algorithm?",
+  "answers": [
+    "K-Means can only be applied to datasets that contain data points with integer values.",
+    "The user must specify the value of K before running the algorithm.",
+    "K-means cannot use a predefined heuristic initialization for data points.",
+    "No option is correct."
+  ],
+  "correct": "b"
+},
+{
+  "question": "Each iteration in the K-Means algorithm contains which of the following steps?",
+  "answers": [
+    "Randomly assign all data to one of the K clusters.",
+    "Calculate the mean Euclidean distance between all centroids of the clusters.",
+    "Check if the mean squared distance between all data points and all centroids is decreasing.",
+    "Assign data to the nearest centroid using similarity (distance).",
+    "No option is correct."
+  ],
+  "correct": "d"
+},
+{
+  "question": "Which of the following steps is not necessary for K-means?",
+  "answers": [
+    "A distance function",
+    "An initial number of clusters",
+    "An initial assumption about centroids",
+    "All are necessary"
+  ],
+  "correct": "d"
+},
+{
+  "question": "K-Means is not deterministic and consists of a number of iterations.",
+  "answers": [
+    "True",
+    "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following problems can be solved by using a K-means type algorithm?",
+  "answers": [
+    "Given weather data for the period Jan 2019-April 2020, determine whether the next day will be sunny or cloudy.",
+    "Given news articles collected from multiple websites, determine the main themes (topics) addressed by these articles.",
+    "Given information about the use of websites by users, identify the different classes of users that exist."
+  ],
+  "correct": "bc"
+},
+{
+  "question": "Describe the attributes of a data structure that retains information related to the capital market (stock market). At any time, the value of the top 10 stocks can be found in a very short time. (Ex.: Tesla - $670, Netflix - $539)",
+  "answers": [
+    "Max-Heap"
+  ],
+  "correct": "Max-Heap"
+},
+{
+  "question": "What is the time complexity of the following code sequence?",
+  "answers": [
+    "O(n)",
+    "O(n log n)",
+    "O(n^2)",
+    "O(n^2 / log n)",
+    "O(n^2 log n)"
+  ],
+  "correct": "O(n log n)"
+},
+{
+  "question": "What type of data structure would you use to solve a crossword puzzle?",
+  "answers": [
+    "GADDAG is a data structure used in Scrabble and other games that involve identifying words integrated into others."
+  ],
+  "correct": "GADDAG is a data structure used in Scrabble and other games that involve identifying words integrated into others."
+},
+{
+  "question": "What is the binary representation of the number A (represented in hex)?",
+  "answers": [
+    "1010"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following statements is NOT true about Decision Trees?",
+  "answers": [
+    "The decision nodes are located at the terminal levels of the tree, while the result nodes are at the internal levels.",
+    "Each leaf of the tree corresponds to a specific attribute or feature.",
+    "They are used to divide a collection of articles into smaller sets by successively applying decision rules.",
+    "Decision trees contain four types of nodes: decision nodes, hazard nodes, class nodes, and result nodes."
+  ],
+  "correct": "ab"
+},
+{
+  "question": "The main difference between clustering and classification is:",
+  "answers": [
+    "Classification algorithms only use ANN.",
+    "Clustering algorithms are supervised machine learning algorithms while classification algorithms are unsupervised machine learning algorithms.",
+    "Clustering algorithms use a known error function also called a distance metric, while in classification there are no error functions.",
+    "Clustering uses unlabeled training datasets to extract patterns (clusters) from any dataset, while classification uses labeled datasets to differentiate and classify categories in a dataset.",
+    "No option is correct."
+  ],
+  "correct": "d"
+},
+{
+  "question": "For which of the following relationships can we use a regression algorithm?",
+  "answers": [
+      "The relationship between weight and height",
+      "The relationship between political parties and general opinion related to the laws given by them",
+      "The relationship between a person's gender and whether or not they have tattoos",
+      "The relationship between eye color (green, blue, brown) and hair color (blonde, brunette, etc.)"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Using the gradient descent method, the choice of search direction does not matter as much.",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Assume w0 = -1 and w1 = 0.5 and f(x) = w0 + w1 * x. What will f(4) be?",
+  "answers": [
+      "1",
+      "-1",
+      "2",
+      "0"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Assume that for a linear regression problem we have a training data set, and for our data set, we manage to find w0 and w1 such that f(w0, w1) = 0. Which of the following statements are true?",
+  "answers": [
+      "For it to be true, we must have y(i) = 0 for each value of i = 1, 2, ..., m",
+      "The gradient descent can get stuck at a local minimum and will not find a global minimum",
+      "For it to be true, we will have w0 = 0 and w1 = 0 such that f(x) = 0",
+      "Our training data set will be perfectly framed by a straight line (the points will be perfectly placed on a straight line)"
+  ],
+  "correct": "d"
+},
+{
+  "question": "Which of the following statements are true about logistic regression? Select all that apply.",
+  "answers": [
+      "The cost function f(x) for logistic regression trained with m >= 1 examples is always greater than or equal to 0",
+      "Since we train a classifier when there are 2 classes, we will train 2 classifiers when there are 3 classes (and we will perform one-vs-all classification)",
+      "For logistic regression, sometimes gradient descent will converge to a local minimum (and will no longer find a global minimum)",
+      "One-vs-all allows us to use logistic regression for problems where each y(i) comes from a set of exact and discrete values"
+  ],
+  "correct": "ad"
+},
+{
+  "question": "A marketing consultant wants to analyze whether an advertisement worked or not to help sell a product, targeting a specific group of people, with predictions based on the number of hours they spent in front of the TV. He received various advice from his colleagues. Which should he listen to?",
+  "answers": [
+      "Logistic regression is not suitable for making this prediction",
+      "Logistic regression is not suitable because the dependent variable has only 2 categories",
+      "Logistic regression is not suitable because only one predicted variable is accepted",
+      "Logistic regression is fully suitable in this case"
+  ],
+  "correct": "d"
+},
+{
+  "question": "What would you do if you wanted to train a logistic regression algorithm on the same data to take less time and also have comparable accuracy (even if not the same)? Assume you are using logistic regression on a very large data set. One of the problems you will encounter is that logistic regression will take a very long time to train.",
+  "answers": [
+      "Decrease the learning rate and decrease the number of iterations",
+      "Decrease the learning rate and increase the number of iterations",
+      "Increase the learning rate and increase the number of iterations",
+      "Increase the learning rate and decrease the number of iterations"
+  ],
+  "correct": "d"
+},
+{
+  "question": "If the output of the sigmoid function is greater than 0.5, can we classify the outcome as 0 or True, and if it is greater than 0.5, can we classify it as 1 or False?",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Neural networks are __________ complex with many parameters.",
+  "answers": [
+      "Linear functions",
+      "Non-linear functions",
+      "Discrete functions",
+      "Exponential functions"
+  ],
+  "correct": "b"
+},
+{
+  "question": "The output of each node is called:",
+  "answers": [
+      "Node value",
+      "Weight",
+      "Neuron",
+      "Axon"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following statements is/are correct?",
+  "answers": [
+      "A neural network with 2 layers (an input layer, an output layer, no hidden layer) can represent the XOR function.",
+      "The activation values belonging to the hidden levels of a neural network, with the sigmoid activation function applied at each layer, are always in the range (0, 1)"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following statements are true about neurons?",
+  "answers": [
+      "A neuron has a single input and a single output",
+      "A neuron has multiple inputs and a single output",
+      "A neuron has a single input and multiple outputs",
+      "A neuron has multiple inputs and multiple outputs"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Assume the number of nodes in the input layer is 5 and in the hidden layer is 10. What is the maximum number of connections from the input layer to the hidden layer?",
+  "answers": [
+      "50",
+      "15",
+      "10",
+      "5"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Which of the following is a loss function?",
+  "answers": [
+      "Sigmoid function",
+      "Cross entropy",
+      "Both",
+      "None"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the case of a stochastic gradient descent algorithm, the error is calculated as follows:",
+  "answers": [
+      "The average of the errors for each training example",
+      "The sum of the errors for each training example",
+      "The error for a single training example"
+  ],
+  "correct": "c"
+},
+{
+  "question": "A database contains information about 10 patients. Of these, 7 have diabetes. A system classifies the information in the database as follows: 6 patients do not have diabetes, and 4 do. What is the accuracy of the classifier?",
+  "answers": [
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Can the gradient descent method be used in supervised learning?",
+  "answers": [
+      "Yes",
+      "No"
+  ],
+  "correct": "a"
+},
+{
+  "question": "The least squares method can be applied to:",
+  "answers": [
+      "Supervised learning",
+      "Unsupervised learning",
+      "Reinforcement learning"
+  ],
+  "correct": "a"
+},
+{
+  "question": "In a k-means algorithm, we find the following steps:",
+  "answers": [
+      "Choosing a similarity measure",
+      "Initializing the centroids",
+      "Choosing a fitness function",
+      "Setting the number of clusters"
+  ],
+  "correct": "ab"
+},
+{
+  "question": "Which parameters can be configured for an artificial neural network?",
+  "answers": [
+      "Learning rate",
+      "Number of layers",
+      "Number of neurons in each layer",
+      "Activation function"
+  ],
+  "correct": "abcd"
+},
+{
+  "question": "Can an artificial neural network be applied to a classification problem?",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "a"
+},
+{
+  "question": "A heuristic is:",
+  "answers": [
+      "A recursive algorithm",
+      "A strategy to minimize the cost of the path to the target node",
+      "An uninformed search algorithm"
+  ],
+  "correct": "b"
+},
+{
+  "question": "Which of the following problems can be solved using the Greedy technique?",
+  "answers": [
+      "Sudoku",
+      "Minimum spanning tree",
+      "Traveling Salesman (approximation)",
+      "Shortest path"
+  ],
+  "correct": "bcd"
+},
+{
+  "question": "A possible heuristic for the Traveling Salesman problem is:",
+  "answers": [
+      "Choose the path with the lowest cost",
+      "Choose the path with the highest cost",
+      "Go to the farthest node (which is not the target node), then go to the nearest node"
+  ],
+  "correct": "a"
+},
+{
+  "question": "For two chromosomes with permutation representation c1 = (3, 4, 5, 6, 7, 8) and c2 = (1, 2, 3, 4, 5, 6, 7), by applying an ordered crossover using the genes between positions 2 and 4 (indexing starts from 1), the resulting chromosome is:",
+  "answers": [
+      "(3, 4, 5, 6, 7, 8)",
+      "(1, 2, 3, 4, 5, 6, 7)",
+      "No answer is correct"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Which of the following statements are true? Assume that for a linear regression problem we have a training data set, and for our data set, we manage to find w0 and w1 such that f(w0, w1) = 0.",
+  "answers": [
+      "For it to be true, we must have y(i) = 0 for each value of i = 1, 2, ..., m",
+      "For it to be true, we will have w0 = 0 and w1 = 0 such that f(x) = 0",
+      "Our training data set will be perfectly framed by a straight line (the points will be perfectly placed on a straight line)",
+      "Gradient descent can get stuck at a local minimum and will no longer find a global minimum"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Consider multiple traffic images. Some of the images are labeled (either as images with pedestrians or images without pedestrians), and others are not labeled. Specify which statements are true:",
+  "answers": [
+      "The problem is a regression problem",
+      "The labeled images can be used to train a supervised learning model of images in 2 classes: images with pedestrians and images without pedestrians",
+      "The unlabeled images can be used to train a supervised learning model of images in 2 classes: images with pedestrians and images without pedestrians"
+  ],
+  "correct": "b"
+},
+{
+  "question": "In the case of a binary classification problem for digits in base 2 trained for 15 epochs using the logistic regression mechanism (based on stochastic gradient) using a training set of 30 examples characterized by 5 attributes, the number of changes to the coefficients associated with the classifier is equal to:",
+  "answers": [
+      "4500",
+      "150",
+      "450",
+      "300"
+  ],
+  "correct": "c"
+},
+{
+  "question": "Which of the following algorithms are not greedy:",
+  "answers": [
+      "Merge Sort",
+      "Prim's algorithm for identifying the minimum spanning tree in a graph",
+      "Kruskal's algorithm for identifying the minimum spanning tree in a graph"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Temporal complexity is the only criterion that describes the efficiency of an algorithm.",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "b"
+},
+{
+  "question": "The efficiency of an algorithm should be appreciated from multiple perspectives:",
+  "answers": [
+      "Temporal complexity (number of steps performed)",
+      "Spatial complexity (amount of memory required)",
+      "Both temporal and spatial complexity",
+      "Only temporal complexity"
+  ],
+  "correct": "c"
+},
+{
+  "question": "What is the spatial complexity implied by the following code sequence: sum = 0, list = [1, 2, 3, 4, 5], for i in list: sum += i, avg = sum / len(list), return avg",
+  "answers": [
+      "O(1)",
+      "O(n)"
+  ],
+  "correct": "a"
+},
+{
+  "question": "What is the complexity of the algorithm with nested loops: for i in range(n): for j in range(n): print(i, j)",
+  "answers": [
+      "O(1)",
+      "O(n)",
+      "O(n^2)"
+  ],
+  "correct": "c"
+},
+{
+  "question": "What are the disadvantages of genetic algorithms?",
+  "answers": [
+      "There is no guarantee that a global maximum will be found.",
+      "Over-fitting",
+      "Execution time",
+      "All of the above"
+  ],
+  "correct": "d"
+},
+{
+  "question": "The True Negative in the confusion matrix quantifies the situations in which:",
+  "answers": [
+      "You predicted that your favorite basketball team would win and it actually lost.",
+      "You predicted that your favorite basketball team would lose and it actually lost.",
+      "You predicted that your favorite basketball team would win and it actually won."
+  ],
+  "correct": "b"
+},
+{
+  "question": "In some countries, the law states that any suspect is 'innocent until proven guilty.' How can this statement be categorized?",
+  "answers": [
+      "False negative",
+      "True positive",
+      "False positive"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Consider a classification model based on logistic regression used to separate spam emails from non-spam emails. If the decision threshold (theta) is increased, what happens to the precision of the classifier?",
+  "answers": [
+      "Probably increases",
+      "Surely decreases",
+      "Surely increases",
+      "Probably decreases"
+  ],
+  "correct": "a"
+},
+{
+  "question": "Does logistic regression use the error function to decide the label of an input?",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "b"
+},
+{
+  "question": "A possible stopping criterion for an evolutionary algorithm is:",
+  "answers": [
+      "There are no more improvements",
+      "The optimal solution has been identified",
+      "Maximum number of generations reached",
+      "All of the above"
+  ],
+  "correct": "d"
+},
+{
+  "question": "The k-means algorithm is not a technique specific to unsupervised learning.",
+  "answers": [
+      "True",
+      "False"
+  ],
+  "correct": "b"
+}
 ]
