@@ -25,8 +25,13 @@ import {
   Trash2,
   FolderX,
   MessageSquare,
+  Mic,
+  MicOff,
 } from "lucide-react";
 import { sendChatMessage, getExplanation } from "../utils/ai";
+import SpeechRecognition, {
+  useSpeechRecognition,
+} from "react-speech-recognition";
 
 interface ChatMessage {
   id: string;
@@ -74,6 +79,14 @@ export const ChatInterface = forwardRef<ChatInterfaceRef, ChatInterfaceProps>(
     const [isGeneratingSuggestions, setIsGeneratingSuggestions] =
       useState(false);
     const [showSuggestions, setShowSuggestions] = useState(true);
+
+    // Speech recognition
+    const {
+      transcript,
+      listening,
+      resetTranscript,
+      browserSupportsSpeechRecognition,
+    } = useSpeechRecognition();
 
     // Generate a unique ID for the current question
     const getQuestionId = (question?: Question): string => {
@@ -284,6 +297,37 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
     const handleSubmit = () => {
       handleSendMessage();
     };
+
+    // Speech recognition handlers
+    const handleStartListening = () => {
+      if (browserSupportsSpeechRecognition) {
+        resetTranscript();
+        SpeechRecognition.startListening({ continuous: true });
+      }
+    };
+
+    const handleStopListening = () => {
+      SpeechRecognition.stopListening();
+      if (transcript) {
+        // Add transcript to current input value
+        const newValue = inputValue
+          ? inputValue + " " + transcript
+          : transcript;
+        setInputValue(newValue);
+        resetTranscript();
+      }
+    };
+
+    // Update input value when transcript changes while listening
+    useEffect(() => {
+      if (listening && transcript) {
+        // Show live transcript in input
+        const liveValue = inputValue
+          ? inputValue + " " + transcript
+          : transcript;
+        // We'll show this visually but not update the actual inputValue until stop
+      }
+    }, [transcript, listening]);
 
     const handleClearChat = () => {
       setMessages([]);
@@ -700,13 +744,26 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
         {/* Chat Input */}
         <div className="p-4 border-t border-[var(--ios-border)]">
           <PromptInput
-            value={inputValue}
+            value={
+              listening
+                ? inputValue
+                  ? inputValue + " " + transcript
+                  : transcript
+                : inputValue
+            }
             onValueChange={handleValueChange}
             isLoading={isLoading}
             onSubmit={handleSubmit}
             className="w-full"
           >
-            <PromptInputTextarea placeholder="Ask me anything about the question..." />
+            <PromptInputTextarea
+              placeholder={
+                listening
+                  ? "Listening..."
+                  : "Ask me anything about the question..."
+              }
+              className={listening ? "text-blue-600" : ""}
+            />
             <PromptInputActions className="flex w-full items-center justify-between pt-2">
               <div className="flex items-center gap-2">
                 <PromptInputAction tooltip="Clear this question's chat">
@@ -752,6 +809,29 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                 </PromptInputAction>
               </div>
               <div className="flex items-center gap-2">
+                {browserSupportsSpeechRecognition && (
+                  <PromptInputAction
+                    tooltip={listening ? "Stop listening" : "Start voice input"}
+                  >
+                    <Button
+                      variant={listening ? "destructive" : "outline"}
+                      size="icon"
+                      className={`h-8 w-8 rounded-full ${
+                        listening ? "animate-pulse" : ""
+                      }`}
+                      onClick={
+                        listening ? handleStopListening : handleStartListening
+                      }
+                      disabled={isLoading}
+                    >
+                      {listening ? (
+                        <MicOff className="size-4" />
+                      ) : (
+                        <Mic className="size-4" />
+                      )}
+                    </Button>
+                  </PromptInputAction>
+                )}
                 <PromptInputAction
                   tooltip={isLoading ? "Stop generation" : "Send message"}
                 >
@@ -760,7 +840,7 @@ Question ${currentQuestionIndex + 1}: "${currentQuestion.question}"`;
                     size="icon"
                     className="h-8 w-8 rounded-full"
                     onClick={handleSubmit}
-                    disabled={!inputValue.trim()}
+                    disabled={!inputValue.trim() && !transcript.trim()}
                   >
                     {isLoading ? (
                       <Square className="size-5 fill-current" />
