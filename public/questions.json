@@ -505,7 +505,7 @@
     "correct": "c"
   },
   {
-    "question": "Consider two individuals (represented as permutations) of size 9 and apply an order crossover to them. What is the proper result if the cut points are after the 3rd and 6th positions?",
+    "question": "Consider two individuals (represented as permutations) of size 9 and apply an order crossover to them. What is the proper result if the cut points are after the 3rd and 6th positions?. Initial individuals: 1, 4, 6, 2, 3, 8, 5, 7,9 and 2, 1, 9 , 6 , 5 , 4 , 7 , 8 , 3",
     "answers": [
       "1, 9, 6, 8, 2, 3, 5, 4, 7",
       "1, 2, 3, 5, 4, 6, 8, 7, 9",
