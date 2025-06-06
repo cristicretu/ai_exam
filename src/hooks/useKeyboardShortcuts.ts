@@ -46,12 +46,12 @@ export function useKeyboardShortcuts({
           // Submit answer or go to next question
           if (isAnswerSubmitted) {
             // Only proceed if there's an explanation or if it's not required
-            if (
-              explanations[currentQuestionIndex] ||
-              !currentQuestion.correct
-            ) {
-              onNext();
-            }
+            // if (
+            //   explanations[currentQuestionIndex] ||
+            //   !currentQuestion.correct
+            // ) {
+            //   onNext();
+            // }
           } else if (
             (currentQuestion.answers.length > 0 &&
               selectedAnswers.length > 0) ||
