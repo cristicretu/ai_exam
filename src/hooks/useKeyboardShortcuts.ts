@@ -37,8 +37,20 @@ export function useKeyboardShortcuts({
 }: UseKeyboardShortcutsProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't handle shortcuts if we're in an input field
-      if (e.target instanceof HTMLInputElement) return;
+      // Don't handle shortcuts if we're in any input field, textarea, or contenteditable element
+      const target = e.target as Element;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable ||
+        target.getAttribute("contenteditable") === "true" ||
+        target.closest('[contenteditable="true"]') ||
+        target.closest("input") ||
+        target.closest("textarea")
+      ) {
+        return;
+      }
+
       if (!currentQuestion) return;
 
       switch (e.key) {
