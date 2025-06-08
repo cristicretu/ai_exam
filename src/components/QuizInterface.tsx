@@ -137,7 +137,7 @@ export function QuizInterface({
 
   return (
     <div
-      className={`${containerClass} flex-1 min-h-0 h-full flex flex-col items-center justify-center p-4 text-[var(--ios-text)] `}
+      className={`${containerClass} flex-1 min-h-0 h-full flex flex-col items-center justify-center p-4 text-[var(--ios-text)] overflow-y-scroll`}
     >
       <div className={`w-full h-full `}>
         <div className="py-2 flex items-center justify-between border-b border-[var(--ios-border)]">
@@ -174,7 +174,7 @@ export function QuizInterface({
           </button>
         </div>
 
-        <div className="p-6 overflow-hidden">
+        <div className="p-6">
           <div className="text-[17px] text-[var(--ios-text-secondary)] mb-2">
             Question {currentQuestionIndex + 1} of {totalQuestions}
           </div>
