@@ -529,16 +529,6 @@
     "correct": "abc"
   },
   {
-    "question": "In what order during a BFS search the nodes from the following tree will be visited?",
-    "answers": [
-      "50, 17, 72, 12, 23, 54, 76, 9, 14, 19, 67",
-      "50, 72, 17, 76, 54, 23, 12, 64, 19, 14, 9",
-      "50, 17, 72, 54, 76, 12, 23, 9, 14, 19, 67",
-      "None of the before options is correct."
-    ],
-    "correct": "ab"
-  },
-  {
     "question": "Match each description of a method with its name.",
     "answers": [
       "The best ant only deposits pheromones after a solution is complete constructed. Deposited pheromones is limited to a given range.",
