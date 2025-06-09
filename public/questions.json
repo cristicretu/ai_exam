@@ -165,16 +165,6 @@
     "correct": "a"
   },
   {
-    "question": "Select the correct combination:",
-    "answers": [
-      "Output type: Discrete, Output Distribution: Multinoulli, Output Layer: Linear, Cost Function: Cross Entropy.",
-      "Output type: Binary, Output Distribution: Bernoulli, Output Layer: Sigmoid, Cost Function: Binary Cross Entropy",
-      "Output type: Continuous, Output Distribution: Gaussian, Output Layer: Softmax, Cost Function: MSE.",
-      "None of the above."
-    ],
-    "correct": "b"
-  },
-  {
     "question": "loss is:",
     "answers": [
       "It computes the average of the sum of absolute differences between actual values and predicted ones",
@@ -948,7 +938,7 @@
       "Output type: Binary, Output Distribution: Bernoulli, Output Layer: Sigmoid, Cost Function: Binary Cross Entropy",
       "None of the above"
     ],
-    "correct": "a"
+    "correct": "abc"
   },
   {
     "question": "What is the fitness function for the following problem? There is a set of M cards printed with integer numbers from -10 to 10. Select two subsets (that have no common elements and do not form necessary a partition) using a GA, in such a way that they have the same sum of elements.",
