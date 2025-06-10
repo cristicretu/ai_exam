@@ -898,7 +898,7 @@
       "Mean square error with the linear function",
       "None of the above"
     ],
-    "correct": "a"
+    "correct": "ac"
   },
   {
     "question": "How does ConvNet compute an image?",
